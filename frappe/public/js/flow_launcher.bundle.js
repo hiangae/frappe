@@ -20,11 +20,10 @@ const LAYER = location.pathname.startsWith("/desk") ? 1035 : 45;
 class FlowLauncher {
 	constructor() {
 		this.state = load_state();
-		this.covered = false; // filling the window while /flow's settings are open
 		this.make();
 		this.bind();
 		this.place();
-		if (this.state.open) this.open({ focus: false, slide: false });
+		if (this.state.open && !embedded_chat()) this.open({ focus: false, slide: false });
 		else prefetch_island();
 	}
 
@@ -33,7 +32,7 @@ class FlowLauncher {
 		const root = this.host.attachShadow({ mode: "open" });
 		root.innerHTML = `<style>${STYLE}</style>
 			<div class="panel" role="dialog" aria-label="Flow" inert>
-				<div class="window"><slot></slot>${SKELETON}</div>
+				<div class="window"><slot></slot>${SKELETON}${FAILED}</div>
 				<div class="shield"></div>
 				<div class="edge"></div>
 			</div>`;
@@ -64,22 +63,37 @@ class FlowLauncher {
 		this.panel
 			.querySelector(".edge")
 			.addEventListener("pointerdown", (event) => this.resize_panel(event));
+		// a failed start isn't retried in place: the browser keeps a failed import for its URL, and
+		// a deploy since the page loaded leaves it naming files that are gone
+		this.panel.querySelector(".reload").addEventListener("click", () => location.reload());
+		this.panel.querySelector(".close").addEventListener("click", () => this.minimize());
+		// a file dropped on the panel's edge would open in the tab; the chat handles its own
+		for (const name of ["dragover", "drop"])
+			this.panel.addEventListener(name, (event) => {
+				if (event.defaultPrevented || !event.dataTransfer?.types.includes("Files")) return;
+				event.preventDefault();
+				event.dataTransfer.dropEffect = "none";
+			});
+		window.addEventListener("flow-embedded", () => this.give_way());
 		window.addEventListener("resize", () => this.place());
 		window.addEventListener("pagehide", () => this.save());
 	}
 
 	open({ focus = true, slide = true } = {}) {
+		// the chat on an app's page is the one to use while it is there
+		const embedded = embedded_chat();
+		if (embedded) return composer_in(embedded)?.focus({ preventScroll: true });
 		if (slide) this.slide();
 		this.state.open = true;
 		if (!this.island) this.make_island();
 		this.panel.inert = this.chat.inert = false;
 		this.place();
 		this.save();
-		// a failed start is logged once, where the island is made
+		// a failed start is logged once, where the island is made; its Try again takes the focus
 		if (focus)
 			this.island.ready.then(
 				() => this.focus_chat(),
-				() => {}
+				() => this.panel.querySelector(".reload").focus()
 			);
 	}
 
@@ -87,10 +101,13 @@ class FlowLauncher {
 	focus_chat() {
 		if (!this.state.open) return;
 		const chat = this.chat.querySelector(".frappe-island")?.shadowRoot;
-		const target = this.chat_focus?.isConnected
-			? this.chat_focus
-			: chat?.querySelector("[contenteditable=true], textarea");
+		const target = this.chat_focus?.isConnected ? this.chat_focus : composer_in(chat);
 		target?.focus({ preventScroll: true });
+	}
+
+	// a chat on an app's page takes the panel's place
+	give_way() {
+		if (this.state.open) this.minimize();
 	}
 
 	// hidden, not removed, so the chat doesn't lay itself out and animate in again
@@ -113,8 +130,26 @@ class FlowLauncher {
 	}
 
 	toggle() {
-		if (this.state.open) this.minimize();
+		if (this.state.open && !embedded_chat()) this.minimize();
 		else this.open();
+	}
+
+	// opens the panel on a chat, for an app that started it; a chat on the page opens it instead
+	open_at(session) {
+		const embedded = embedded_chat();
+		if (embedded) {
+			if (session)
+				embedded.dispatchEvent(new CustomEvent("flow-open", { detail: { session } }));
+			return this.open();
+		}
+		if (session) {
+			this.asked = session;
+			this.state.path = `/s/${session}`;
+			this.island?.update({ path: this.state.path, asked: session });
+		}
+		if (!this.state.open) return this.open();
+		this.save();
+		this.focus_chat();
 	}
 
 	// Cmd/Ctrl+I anywhere on the page and in the chat; the page's rich text keeps it for italics
@@ -130,7 +165,11 @@ class FlowLauncher {
 	make_island() {
 		const desk = Boolean(window.frappe?.set_route);
 		this.island = mountIsland(ISLAND, this.chat, {
-			resolve: () => ({ js: SCRIPT.dataset.island, css: SCRIPT.dataset.islandCss }),
+			resolve: async () => {
+				// a panel left open starts with the page: the chat's text waits for Desk's translations
+				await window.frappe?._translations_loaded;
+				return { js: SCRIPT.dataset.island, css: SCRIPT.dataset.islandCss };
+			},
 			host: {
 				locale: window.frappe?.boot?.lang || document.documentElement.lang || "en",
 				user: window.frappe?.session?.user || null,
@@ -140,8 +179,8 @@ class FlowLauncher {
 			props: {
 				panel: desk ? "desk" : "app",
 				path: this.state.path,
+				asked: this.asked,
 				onClose: () => this.minimize(),
-				onSettings: (open) => this.cover(open),
 				onNavigate: (path) => {
 					this.state.path = path;
 					this.save();
@@ -167,14 +206,13 @@ class FlowLauncher {
 	place() {
 		if (!this.island) return;
 
-		// docked on the right, or over the whole window while /flow's settings are open
-		const width = this.covered ? innerWidth : this.dock_width();
+		// docked on the right
+		const width = this.dock_width();
 		// as variables, so the phone layout's rules can override them
 		const rect = { left: innerWidth - width, top: 0, width, height: innerHeight };
 		for (const [name, px] of Object.entries(rect)) {
 			this.panel.style.setProperty(`--${name}`, `${px}px`);
 		}
-		this.panel.toggleAttribute("data-covered", this.covered);
 		this.squeeze();
 	}
 
@@ -199,12 +237,6 @@ class FlowLauncher {
 			page.removeAttribute("data-flow-sliding");
 			this.host.removeAttribute("data-sliding");
 		}, SLIDE_TIME + 50);
-	}
-
-	// /flow's settings dialog fills the window until they close
-	cover(covered) {
-		this.covered = covered;
-		this.place();
 	}
 
 	// by its left edge
@@ -283,6 +315,15 @@ function is_toggle_key(event) {
 	return /^[!-~]$/.test(event.key) ? event.key.toLowerCase() === "i" : event.code === "KeyI";
 }
 
+// the chat an app shows on its page, which marks its own root; gone once the app leaves that page
+function embedded_chat() {
+	return document.querySelector("[data-flow-embedded]");
+}
+
+function composer_in(root) {
+	return root?.querySelector("[contenteditable=true], textarea");
+}
+
 // the element that has the keyboard, inside shadow roots too
 function deep_active_element() {
 	let element = document.activeElement;
@@ -321,7 +362,11 @@ function load_state() {
 const SKELETON = `<div class="skeleton" aria-hidden="true">
 	<div class="bar"><i style="width: 40%"></i><b></b><b></b><b></b></div>
 	<div class="composer"><i style="width: 25%"></i></div>
-	<p>Flow could not start. Reload the page to try again.</p>
+</div>`;
+// in the skeleton's place when the chat's files could not load
+const FAILED = `<div class="failed" role="alert">
+	<p>Flow could not start.</p>
+	<div><button class="reload">Reload page</button><button class="close">Close</button></div>
 </div>`;
 
 const SLIDE = `${SLIDE_TIME}ms cubic-bezier(0.2, 0, 0, 1)`;
@@ -369,14 +414,16 @@ const STYLE = `
 	box-sizing: border-box;
 	width: 100%;
 	height: 100%;
-	overflow: hidden;
+	/* clip, not hidden: the chat's fixed toasts and closed side panel overflow it, and focus
+	   moving into a menu would scroll a hidden box to show them */
+	overflow: clip;
 	border-width: 0 0 0 1px;
 	border-color: var(--outline-gray-1, rgba(128, 128, 128, 0.2));
 	border-radius: 0;
 	box-shadow: none;
 }
-/* the chat's own fixed layers, its toasts, place against the panel and not the page; its
-   overlays sit in the top layer, above any containment */
+/* the chat's own fixed layers (its toasts, a menu's backdrop, a sub-agent's sheet) place against
+   the panel and not the page; its dialogs sit in the top layer, over the page */
 .window { position: relative; contain: layout; }
 /* after 300 ms, as Desk's island pages: a chat that is quicker never flashes it */
 .skeleton { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
@@ -387,22 +434,24 @@ const STYLE = `
 .skeleton b { width: 16px; height: 16px; border-radius: 4px; }
 .skeleton .bar { display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 12px; box-sizing: border-box; }
 .skeleton .bar i { margin-right: auto; }
-.skeleton .composer { height: 124px; margin: 20px; padding: 22px 14px; box-sizing: border-box; border: 1px solid var(--outline-gray-2, rgba(128, 128, 128, 0.25)); border-radius: var(--radius-6, 12px); }
-.skeleton p { display: none; margin: 0 20px; color: var(--ink-gray-6, #7c7c7c); line-height: 1.5; }
-:host([data-failed]) .skeleton :is(.bar, .composer) { display: none; }
-:host([data-failed]) .skeleton { justify-content: center; text-align: center; }
-:host([data-failed]) .skeleton p { display: block; }
+.skeleton .composer { height: 124px; margin: 20px; padding: 22px 14px; box-sizing: border-box; border-radius: var(--radius-7, 16px); background: var(--surface-gray-1, rgba(128, 128, 128, 0.06)); }
+.failed { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; color: var(--ink-gray-6, #7c7c7c); line-height: 1.5; }
+.failed p { margin: 0; }
+.failed div { display: flex; gap: 8px; }
+.failed button { height: 28px; padding: 0 12px; border: 0; border-radius: var(--radius, 8px); font: inherit; cursor: pointer; background: var(--surface-gray-2, rgba(128, 128, 128, 0.12)); color: var(--ink-gray-8, #383838); }
+.failed button:hover { background: var(--surface-gray-3, rgba(128, 128, 128, 0.2)); }
+.failed .reload { background: var(--surface-gray-9, #171717); color: var(--ink-base, #fff); }
+.failed .reload:hover { background: var(--surface-gray-8, #383838); }
+:host([data-failed]) .skeleton { display: none; }
+:host([data-failed]) .failed { display: flex; }
 @media (prefers-reduced-motion: no-preference) {
 	.skeleton :is(i, b) { animation: pulse 1.5s ease-in-out infinite; }
 }
 @keyframes pulse { 50% { opacity: 0.5; } }
-/* filling the window, it has no edge toward the page */
-.panel[data-covered] .window { border-width: 0; }
 ::slotted(div) { flex: 1; min-height: 0; }
 .shield { position: absolute; inset: 0; display: none; }
 .busy .shield { display: block; }
 .edge { position: absolute; top: 0; bottom: 0; left: -4px; width: 8px; cursor: ew-resize; touch-action: none; }
-.panel[data-covered] .edge { display: none; }
 @media (max-width: ${PHONE_WIDTH - 1}px) {
 	.panel { inset: 0; width: auto; height: auto; }
 	.window { border-width: 0; }
@@ -410,9 +459,12 @@ const STYLE = `
 }
 `;
 
-// not inside frames; window.flow.toggle() is for an app's
+// not inside frames; window.flow.toggle() and window.flow.open({ session }) are for an app's
 // code, as data-flow-toggle is for its markup
 if (window.top === window) {
 	const launcher = new FlowLauncher();
-	window.flow = { toggle: () => launcher.toggle() };
+	window.flow = {
+		toggle: () => launcher.toggle(),
+		open: ({ session } = {}) => launcher.open_at(session),
+	};
 }

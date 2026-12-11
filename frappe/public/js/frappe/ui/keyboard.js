@@ -83,21 +83,23 @@ frappe.ui.keys.add_shortcut = ({
 
 // the key's own target: an input in an island's shadow root leaves document.activeElement on the
 // island's host
-function key_target(e) {
+export function key_target(e) {
 	return e.originalEvent?.composedPath()[0] || document.activeElement;
 }
 
 // a key typed into an island's input is the island's, unless the island sits in the dialog or
 // grid row that Desk's Escape, Enter and Ctrl+Up/Down act on: Escape in a chat beside the page
-// must not close the page's dialog
+// must not close the page's dialog. The shadow root comes from the event's path, which still holds
+// it when the island's own handler has already removed the input
 function is_island_key(e) {
 	const target = key_target(e);
-	const root = target?.getRootNode?.();
+	const path = e.originalEvent?.composedPath() || [];
+	const root = path.find((node) => node instanceof ShadowRoot) || target?.getRootNode?.();
 	if (!is_input(target) || !(root instanceof ShadowRoot)) return false;
 	return !root.host.closest(".modal, .grid-row-open");
 }
 
-function is_input(element) {
+export function is_input(element) {
 	return $(element).is("input, select, textarea, [contenteditable=true]");
 }
 
@@ -360,7 +362,12 @@ function close_grid_and_dialog() {
 	}
 
 	// close open dialog
-	if (cur_dialog && !cur_dialog.no_cancel_flag && !cur_dialog.static) {
+	if (
+		cur_dialog &&
+		!cur_dialog.no_cancel_flag &&
+		!cur_dialog.static &&
+		cur_dialog.modal?.dismissible === true
+	) {
 		cur_dialog.cancel();
 		return false;
 	}

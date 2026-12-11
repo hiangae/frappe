@@ -11,6 +11,7 @@ class FileUploader {
 		doctype,
 		docname,
 		fieldname,
+		field_doctype,
 		files,
 		folder,
 		restrictions = {},
@@ -68,6 +69,7 @@ class FileUploader {
 			doctype,
 			docname,
 			fieldname,
+			field_doctype,
 			method,
 			folder,
 			on_success,
@@ -117,15 +119,6 @@ class FileUploader {
 		);
 
 		watch(
-			() => this.uploader.trigger_upload,
-			(trigger_upload) => {
-				if (trigger_upload) {
-					this.upload_files();
-				}
-			}
-		);
-
-		watch(
 			() => this.uploader.close_dialog,
 			(close_dialog) => {
 				if (close_dialog) {
@@ -137,13 +130,9 @@ class FileUploader {
 		watch(
 			() => this.uploader.hide_dialog_footer,
 			(hide_dialog_footer) => {
-				if (hide_dialog_footer) {
-					this.dialog && this.dialog.footer.addClass("hide");
-					this.dialog.$wrapper.data("bs.modal")._config.backdrop = "static";
-				} else {
-					this.dialog && this.dialog.footer.removeClass("hide");
-					this.dialog.$wrapper.data("bs.modal")._config.backdrop = true;
-				}
+				if (!this.dialog) return;
+				this.dialog.footer.toggleClass("hide", hide_dialog_footer);
+				this.dialog.set_static_backdrop(hide_dialog_footer);
 			}
 		);
 
@@ -177,13 +166,11 @@ class FileUploader {
 		}
 
 		this.dialog = new frappe.ui.Dialog(dialog_opts);
+		this.dialog.$wrapper.addClass("file-uploader-dialog");
 
 		this.wrapper = this.dialog.body;
 		this.dialog.show();
-		this.dialog.$wrapper.on("hidden.bs.modal", function () {
-			$(this).data("bs.modal", null);
-			$(this).remove();
-		});
+		this.dialog.on("hidden", (_reason, dialog) => dialog.$wrapper.remove());
 	}
 }
 

@@ -9,6 +9,7 @@ import requests
 
 import frappe
 from frappe import _
+from frappe.flow.lib.model import clear_enabled_cache
 from frappe.model.document import Document
 from frappe.model.naming import validate_name
 
@@ -28,6 +29,7 @@ class FlowModel(Document):
 		api_key: DF.Password | None
 		base_url: DF.Data | None
 		context_window: DF.Int
+		embedding: DF.Check
 		enabled: DF.Check
 		extra_params: DF.JSON | None
 		model_id: DF.Data
@@ -46,11 +48,18 @@ class FlowModel(Document):
 		self._resolve_context_window()
 
 	def after_insert(self):
-		if not self.enabled:
+		# the Assistant chats: an embedding model is no model for it
+		if not self.enabled or self.embedding:
 			return
 		from frappe.flow.assistant import ensure_builtin_assistant
 
 		ensure_builtin_assistant(model=self.name)
+
+	def on_change(self):
+		clear_enabled_cache()
+
+	def on_trash(self):
+		clear_enabled_cache()
 
 	def before_rename(self, old: str, new: str, merge: bool = False) -> None:
 		# move the setting here, so Frappe's update doesn't treat the rename as a new model
@@ -114,6 +123,10 @@ class FlowModel(Document):
 		self.context_window = _detect_context_window(self.model_id) or self.context_window or 0
 
 	def _validate_provider_known(self):
+		from frappe.flow.lib.model import SITE_PROVIDER
+
+		if self.provider == SITE_PROVIDER:
+			return  # not LiteLLM's: the flow server routes it, and Grove knows its models
 		try:
 			import litellm
 		except ImportError:
@@ -123,9 +136,21 @@ class FlowModel(Document):
 		except Exception as e:
 			frappe.throw(str(e)[:500], title=_("Invalid Model ID"))
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["GET", "POST"])
 	def test_connection(self):
 		self.check_permission("write")
+
+		from frappe.flow.lib.model import SITE_PROVIDER, litellm_route, resolve_provider_credentials
+
+		provider_creds = resolve_provider_credentials(self.model_id, self.provider)
+		api_key = self.get_password("api_key", raise_exception=False) or provider_creds.get("api_key") or None
+		model, base_url = litellm_route(self.model_id, self.base_url or provider_creds.get("base_url"))
+		if self.provider == SITE_PROVIDER:  # a Grove site never loads LiteLLM
+			from frappe.flow.api.setup import check_grove
+
+			if refused := check_grove(model, api_key, base_url, embedding=False):
+				frappe.throw(refused["message"], title=_("Connection Failed"))
+			return {"ok": True, "message": _("Connection OK")}
 
 		try:
 			import litellm
@@ -135,15 +160,9 @@ class FlowModel(Document):
 				title=_("Missing Dependency"),
 			)
 
-		from frappe.flow.lib.model import resolve_provider_credentials
-
-		provider_creds = resolve_provider_credentials(self.model_id)
-		api_key = self.get_password("api_key", raise_exception=False) or provider_creds.get("api_key") or None
-		base_url = self.base_url or provider_creds.get("base_url")
-
 		kwargs = {
 			**self.model_params(),
-			"model": self.model_id,
+			"model": model,
 			"api_key": api_key,
 			"messages": [{"role": "user", "content": "ping"}],
 			"max_tokens": 1,
@@ -163,6 +182,13 @@ class FlowModel(Document):
 def _detect_context_window(model_id: str) -> int:
 	"""Max input tokens for `model_id` per litellm, else for the id behind its prefix
 	(a gateway's custom_openai/openai/gpt-x), or 0 if neither is mapped."""
+	from frappe.flow.lib.model import SITE_PROVIDER
+
+	if model_id.startswith(f"{SITE_PROVIDER}/"):
+		from flow_harness.model.catalog import model_limits
+
+		return model_limits(model_id)[0] or 0  # a Grove site never loads LiteLLM
+
 	import litellm
 
 	for candidate in (model_id, model_id.partition("/")[2]):
@@ -175,12 +201,16 @@ def _detect_context_window(model_id: str) -> int:
 	return 0
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["GET", "POST"])
 def get_provider_models(provider: str | None = None) -> list[str]:
 	"""A provider's model IDs as they are saved: asked live, else from LiteLLM's catalog."""
+	from frappe.flow.lib.model import SITE_PROVIDER
+
 	if not provider or not frappe.has_permission("Flow Model", "write"):
 		return []
 	provider = provider.strip().lower()
+	if provider == SITE_PROVIDER:
+		return _grove_models()  # a Grove site never loads LiteLLM
 	prefix = f"{provider}/"
 	try:
 		# litellm strips one prefix, so always add ours
@@ -193,6 +223,30 @@ def get_provider_models(provider: str | None = None) -> list[str]:
 		return sorted({model if model.startswith(prefix) else prefix + model for model in catalog})
 
 
+def _grove_models() -> list[str]:
+	"""The models the site key may use, from the gateway's OpenAI and Anthropic lists."""
+	from flow_harness.model.providers.grove import is_claude
+
+	from frappe.flow.lib.model import SITE_PROVIDER, site_key
+
+	key = site_key()
+	if not key:
+		return []
+	gateway = key["gateway_url"].rstrip("/")
+	headers = {"Authorization": f"Bearer {key['api_key']}"}
+	models = set()
+	for path, claude in (("openai/v1/models", False), ("anthropic/v1/models", True)):
+		try:
+			response = requests.get(f"{gateway}/{path}", headers=headers, timeout=10)
+			response.raise_for_status()
+			# Flow sends Claude to the Anthropic API and the rest to OpenAI's: each list gives those alone
+			rows = response.json()["data"]
+			models.update(f"{SITE_PROVIDER}/{row['id']}" for row in rows if is_claude(row["id"]) == claude)
+		except (requests.RequestException, ValueError, KeyError, TypeError):
+			frappe.logger("flow").warning(f"Grove did not list its models at /{path}", exc_info=True)
+	return sorted(models)
+
+
 def _live_models(provider: str) -> list[str]:
 	"""The provider's /models list for its key and Base URL, like the harness's model picker."""
 	from flow_harness.model.discovery import MODEL_ENDPOINTS
@@ -200,7 +254,10 @@ def _live_models(provider: str) -> list[str]:
 	doc = frappe.get_doc("Flow Provider", provider)
 	api_key = doc.get_password("api_key", raise_exception=False) or ""
 	base = (doc.base_url or "").rstrip("/")
-	url = (base if base.endswith("/models") else f"{base}/models") if base else MODEL_ENDPOINTS[provider]
+	if provider == "ollama_chat":
+		url = f"{base}/v1/models"  # its OpenAI-style list
+	else:
+		url = (base if base.endswith("/models") else f"{base}/models") if base else MODEL_ENDPOINTS[provider]
 	params = {}
 	if provider == "anthropic":
 		headers = {"x-api-key": api_key, "anthropic-version": "2023-06-01"}
@@ -210,6 +267,8 @@ def _live_models(provider: str) -> list[str]:
 		params = {"pageSize": 1000}
 	else:
 		headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+	if provider == "openrouter":
+		params = {"output_modalities": "text,embeddings"}  # its list is chat models alone by default
 	response = requests.get(url, headers=headers, params=params, timeout=10)
 	response.raise_for_status()
 	data = response.json()

@@ -11,7 +11,7 @@ import click
 from semantic_version import Version
 
 import frappe
-import frappe.commands
+from frappe.deprecation_dumpster import build_page_islands
 
 timestamps = {}
 app_paths = None
@@ -84,6 +84,8 @@ def bundle(
 	esbuild_target=None,
 ):
 	"""concat / minify js files"""
+	import frappe.commands
+
 	setup()
 	make_asset_dirs(hard_link=hard_link, verbose=verbose)
 
@@ -120,6 +122,8 @@ def bundle(
 
 def watch(apps=None):
 	"""watch and rebuild if necessary"""
+	import frappe.commands
+
 	setup()
 
 	command = "yarn run watch"
@@ -174,6 +178,8 @@ def build_framework_islands(production: bool = False):
 	Raises on failure, so `bench build` fails: unlike a page island, desk draws
 	these without anyone opting in.
 	"""
+	import frappe.commands
+
 	frappe_app_path = frappe.get_app_source_path("frappe")
 	command = island_build_command("build-framework.js", production=production)
 
@@ -182,25 +188,6 @@ def build_framework_islands(production: bool = False):
 		raise click.ClickException(
 			f"The framework island build failed ({command}). Desk cannot draw its charts until this passes. "
 			f"If the island toolchain did not install, run: yarn install --production=false --cwd {toolchain}"
-		)
-
-
-def build_page_islands(built_apps: list[str] | None = None):
-	"""Build every Frappe UI page's island. Runs from the `after_app_build` hook.
-
-	One build takes the whole bench, so which app was just built does not change
-	what it compiles. A failure is reported and does not stop `bench build`: a
-	page island is additive, and an unbuilt one already says so on its own page.
-	"""
-	# The same reading `bench build` uses to pick its own mode.
-	development = frappe.local.conf.developer_mode or frappe._dev_server
-	command = island_build_command("build-pages.js", production=not development)
-
-	if frappe.commands.popen(command, cwd=frappe.get_app_source_path("frappe"), env=get_node_env()):
-		click.secho(
-			f"The page-island build failed ({command}). "
-			"Every Frappe UI page shows its unbuilt state until this passes.",
-			fg="red",
 		)
 
 

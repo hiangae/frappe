@@ -1,16 +1,22 @@
 import { reactive, ref, watch } from "vue"
 
+import { __ } from "./translate.js"
+
 // Under Tailwind's md the frame is narrow: a phone, or a panel beside a Desk page. It shows one pane at
 // a time, so the sidebar slides over the chat and settings open as pages. A narrow frame worked by
 // a finger is a phone, which drops hover-only buttons and takes swipes and bigger rows.
 const wide = globalThis.matchMedia?.("(min-width: 768px)")
 const finger = globalThis.matchMedia?.("(pointer: coarse)")
 
-export const layout = reactive({ narrow: false, phone: false })
+// `zoom`: the harness scales its whole UI by its font size (FlowChat sets it); a pointer's or a
+// box's screen pixels are CSS pixels times this
+export const layout = reactive({ narrow: false, narrowWindow: false, phone: false, zoom: 1 })
 
 let box = null // the element whose width decides, for a chat in a panel beside a page
 function measure() {
-	layout.narrow = box ? box.width < 768 : !!wide && !wide.matches
+	// settings and dialogs cover the window, so they go by its width even in a panel
+	layout.narrowWindow = !!wide && !wide.matches
+	layout.narrow = box ? box.width < 768 : layout.narrowWindow
 	layout.phone = layout.narrow && !!finger?.matches
 }
 measure()
@@ -57,9 +63,9 @@ export const CHAT_FONT_SIZE = { min: 12, max: 22, default: 15 }
 export const CHAT_FONT_WEIGHT = {
 	default: 420,
 	options: [
-		{ label: "Light", value: 360 },
-		{ label: "Regular", value: 420 },
-		{ label: "Medium", value: 500 },
+		{ label: __("Light", null, "Font weight"), value: 360 },
+		{ label: __("Regular", null, "Font weight"), value: 420 },
+		{ label: __("Medium", null, "Font weight"), value: 500 },
 	],
 }
 // a weight saved before the choices changed takes the nearest of them

@@ -3,7 +3,9 @@ const fs = require("fs");
 const os = require("os");
 const { spawn } = require("child_process");
 const glob = require("fast-glob");
-const { update_assets_json } = require("./assets_json");
+const { update_assets_json, merge_island_assets } = require("./assets_json");
+const { get_cached_island_assets } = require("./cached_islands");
+const { build_page_islands, retire_legacy_page_islands } = require("./page_islands");
 const esbuild = require("esbuild");
 const vue = require("esbuild-plugin-vue3");
 const yargs = require("yargs");
@@ -87,7 +89,7 @@ const WATCH_MODE = Boolean(argv.watch);
 const PRODUCTION = Boolean(argv.production);
 const RUN_BUILD_COMMAND = !WATCH_MODE && Boolean(argv["run-build-command"]);
 const ESBUILD_TARGET = argv["esbuild-target"] || "es2020";
-// Allow VERBOSE to be inherited by nested esbuild invocations (per-app yarn
+// Allow VERBOSE to be inherited by nested esbuild invocations (per-app
 // build) via the environment; CLI flag propagation through yarn run breaks
 // chained scripts like `yarn copy && cp`.
 const VERBOSE = Boolean(argv.verbose) || process.env.FRAPPE_BUILD_VERBOSE === "1";
@@ -155,12 +157,12 @@ async function execute() {
 	}
 	if (RUN_BUILD_COMMAND) {
 		await run_build_command_for_apps(APPS);
+		await run_page_island_build(APPS);
 		if (APPS.includes("frappe")) {
 			await run_frontend_build(
 				"studio",
 				path.resolve(__dirname, "..", "studio", "frontend")
 			);
-			await run_frontend_build("flow", path.resolve(__dirname, "..", "flow"));
 		}
 	}
 	if (!WATCH_MODE) {
@@ -169,11 +171,12 @@ async function execute() {
 }
 
 async function update_assets_json_from_built_assets(apps) {
+	await retire_legacy_page_islands(bench_path);
 	const assets = await get_assets_json_path_and_obj(false);
 	const assets_rtl = await get_assets_json_path_and_obj(true);
 
 	for (const app of apps) {
-		await update_assets_obj(app, assets.obj, assets_rtl.obj);
+		assets.obj = await update_assets_obj(app, assets.obj, assets_rtl.obj);
 	}
 
 	for (const { obj, path } of [assets, assets_rtl]) {
@@ -215,6 +218,12 @@ async function update_assets_obj(app, assets, assets_rtl) {
 			assets[key] = value;
 		}
 	}
+
+	const islands = await get_cached_island_assets(dist_path, prefix);
+	for (const [dir, written] of Object.entries(islands)) {
+		assets = merge_island_assets(assets, path.posix.join(prefix, dir, "/"), written);
+	}
+	return assets;
 }
 
 function build_assets_for_apps(apps, files) {
@@ -671,8 +680,7 @@ async function run_build_command_for_apps(apps) {
 		await terminate_build_children();
 		const errors = error instanceof AggregateError ? error.errors : [error];
 		for (const err of errors) {
-			const step_label = err.step === "install" ? "yarn install" : "yarn build";
-			log_error(`${step_label} failed for ${err.app || "an app"}`);
+			log_error(`${err.command} failed for ${err.app || "an app"}`);
 			if (VERBOSE) {
 				// Child output (if any) was already streamed by flush_verbose;
 				// surface the raw error so spawn/ENOENT failures aren't silent.
@@ -696,18 +704,37 @@ async function run_build_command_for_apps(apps) {
 	log("Build commands finished.");
 }
 
-// The studio editor (studio/frontend/) and the flow page (flow/) are vite apps inside this
-// repo, built like app frontends; their output is part of frappe's assets, so a failure fails
-// the build.
+async function run_page_island_build(apps) {
+	const started = Date.now();
+	const unregister_signal_handlers = register_build_signal_handlers();
+	try {
+		const passed = await build_page_islands(apps, {
+			production: PRODUCTION,
+			run: (command, cwd) =>
+				run_command(command, { cwd, app: "page islands", step: "build" }),
+			warn: (message, error) => {
+				log_warn(message);
+				if (error.output) log(error.output.trim());
+			},
+		});
+		if (passed) {
+			const elapsed = ((Date.now() - started) / 1000).toFixed(1);
+			log(`${chalk.green("✔")} ${chalk.bold("page islands")} built in ${elapsed}s`);
+		}
+	} finally {
+		unregister_signal_handlers();
+	}
+}
+
+// The studio editor (studio/frontend/) is a vite app inside this repo, built like an app
+// frontend; its output is part of frappe's assets, so a failure fails the build.
 async function run_frontend_build(name, frontend_path) {
 	const unregister_signal_handlers = register_build_signal_handlers();
 	try {
 		await run_app_build(name, frontend_path);
 	} catch (error) {
 		await terminate_build_children();
-		log_error(
-			`${error.step === "install" ? "yarn install" : "yarn build"} failed for ${name}`
-		);
+		log_error(`${error.command} failed for ${name}`);
 		if (VERBOSE) {
 			log(chalk.dim(error.stack || error.message || String(error)));
 		} else if (error.output) {
@@ -724,20 +751,30 @@ async function run_frontend_build(name, frontend_path) {
 
 async function run_app_build(app, root_app_path) {
 	const started = Date.now();
+	const commands = get_build_commands(root_app_path);
 	// every build, not only on a fresh checkout: an install made before an update lacks what the
-	// new lockfile adds. Yarn returns in under a second when the install is current
-	await run_command("yarn install --frozen-lockfile", {
-		cwd: root_app_path,
-		app,
-		step: "install",
-	});
+	// new lockfile adds. The install returns in under a second when it is current
+	await run_command(commands.install, { cwd: root_app_path, app, step: "install" });
 
-	await run_command("yarn build", { cwd: root_app_path, app, step: "build" });
+	await run_command(commands.build, { cwd: root_app_path, app, step: "build" });
 
 	if (!VERBOSE) {
 		const elapsed = ((Date.now() - started) / 1000).toFixed(1);
 		log(`${chalk.green("✔")} ${chalk.bold(app)} built in ${elapsed}s`);
 	}
+}
+
+// An app with pnpm-lock.yaml installs with pnpm; Yarn 1 cannot read that lockfile or install
+// its workspace: dependencies. Every other app keeps Yarn.
+function get_build_commands(root_app_path) {
+	if (fs.existsSync(path.join(root_app_path, "pnpm-lock.yaml"))) {
+		return {
+			// the build has no terminal, so pnpm must not stop to ask before it recreates node_modules
+			install: "pnpm install --frozen-lockfile --config.confirm-modules-purge=false",
+			build: "pnpm build",
+		};
+	}
+	return { install: "yarn install --frozen-lockfile", build: "yarn build" };
 }
 
 function run_command(command, { cwd, app, step }) {
@@ -770,7 +807,7 @@ function run_command(command, { cwd, app, step }) {
 			BUILD_CHILDREN.delete(child);
 			flush_verbose();
 			error.app = app;
-			error.step = step;
+			error.command = command;
 			error.output = output_buffer.toString();
 			reject(error);
 		});
@@ -792,7 +829,7 @@ function run_command(command, { cwd, app, step }) {
 
 			const error = new Error(`${step} command failed for ${app} (${exit_details})`);
 			error.app = app;
-			error.step = step;
+			error.command = command;
 			error.output = output_buffer.toString();
 			reject(error);
 		});
@@ -897,7 +934,7 @@ async function terminate_build_children({ grace_period_ms = 5000 } = {}) {
 	await wait_for_children_exit(victims, grace_period_ms);
 
 	// Anything still alive after the grace period gets SIGKILL so we don't
-	// leave orphaned yarn/esbuild processes when the parent exits.
+	// leave orphaned package-manager/esbuild processes when the parent exits.
 	for (const child of victims) {
 		if (child.exitCode !== null || child.signalCode !== null) continue;
 		try {

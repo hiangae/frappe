@@ -29,8 +29,11 @@ gajjug004
 gavindsouza
 g-sowani
 harshp4114
+harshtandiya
 HenningWendtland
 humedi
+HusnaMa
+icrc-fdeniger
 itsdaveit
 jacob-salvi
 karm1000
@@ -41,12 +44,14 @@ mainshivam
 MarcCon
 marination
 mergify[bot]
+Mutantpenguin
 niraj2477
 Pandiyan5273
 PatrickDEissler
 Priyal208
 priyanshshah2442
 rameensh
+rehanrehman389
 revant
 Rl0007
 rtdany10
