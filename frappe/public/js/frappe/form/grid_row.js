@@ -1560,30 +1560,21 @@ export default class GridRow {
 			);
 		}
 		if (!labels.length) return "";
-		const badge = (label, css_class) =>
-			frappe.ui.badge.html({
-				label,
-				title: label,
-				variant: "outline",
-				size: "lg",
-				css_class,
-			});
-		const pills = labels.map((label) => badge(cstr(label), "es-combobox__pill")).join("");
-		return `<span class="es-combobox__pills grid-static-pills flex min-w-0 items-center gap-1">${pills}${badge(
-			"",
-			"es-combobox__more"
-		)}</span>`;
+		const pill = frappe.ui.MultiCombobox.pill_html;
+		const pills = labels.map((label) => pill(cstr(label))).join("");
+		const more = pill("", { css_class: "es-combobox__more" });
+		return `<span class="es-combobox__pills grid-static-pills flex min-w-0 items-center gap-1">${pills}${more}</span>`;
 	}
 
 	// one line of pills, the rest on +N: fitted now, and again when the cell is resized or shown
 	fit_static_pills(static_area) {
 		const box = static_area.querySelector(":scope > .grid-static-pills");
 		if (!box) return;
-		frappe.ui.MultiCombobox.fit_one_line(box);
+		frappe.ui.MultiCombobox.fit_one_line(box, { short: true });
 		this.pills_observer ??= new ResizeObserver((entries) => {
 			for (const { target } of entries) {
 				const pills = target.querySelector(":scope > .grid-static-pills");
-				if (pills) frappe.ui.MultiCombobox.fit_one_line(pills);
+				if (pills) frappe.ui.MultiCombobox.fit_one_line(pills, { short: true });
 			}
 		});
 		this.pills_observer.observe(static_area);
