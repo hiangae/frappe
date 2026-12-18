@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: developers@frappe.io\n"
-"POT-Creation-Date: 2026-11-22 09:32+0000\n"
-"PO-Revision-Date: 2026-12-07 04:13\n"
+"POT-Creation-Date: 2026-11-29 09:32+0000\n"
+"PO-Revision-Date: 2026-12-14 04:15\n"
 "Last-Translator: developers@frappe.io\n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -78,7 +78,7 @@ msgstr "&lt;head&gt; HTML"
 msgid "'In Global Search' is not allowed for field {0} of type {1}"
 msgstr "{1} 타입의 {0} 필드에는 '전체 검색(In Global Search)'을 사용할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1332
+#: frappe/core/doctype/doctype/doctype.py:1333
 #, python-brace-format
 msgid "'In Global Search' not allowed for type {0} in row {1}"
 msgstr "{1}행의 {0} 타입에는 '전체 검색(In Global Search)'을 사용할 수 없습니다"
@@ -107,7 +107,7 @@ msgstr "'{0}'은(는) 유효한 IBAN이 아닙니다"
 msgid "'{0}' is not a valid URL"
 msgstr "'{0}'은(는) 유효한 URL이 아닙니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1326
+#: frappe/core/doctype/doctype/doctype.py:1327
 #, python-brace-format
 msgid "'{0}' not allowed for type {1} in row {2}"
 msgstr "{2}행의 {1} 타입에는 '{0}'을(를) 사용할 수 없습니다"
@@ -671,7 +671,7 @@ msgstr ">="
 msgid "A DocType (Document Type) is used to insert forms in ERPNext. Forms such as Customer, Orders, and Invoices are Doctypes in the backend. You can also create new DocTypes to create new forms in ERPNext as per your business needs."
 msgstr "DocType(문서 유형)은 ERPNext에서 양식을 삽입하는 데 사용됩니다. 고객, 주문, 송장과 같은 양식은 백엔드에서 DocType입니다. 비즈니스 요구 사항에 따라 ERPNext에서 새로운 양식을 만들기 위해 새 DocType을 생성할 수도 있습니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1029
+#: frappe/core/doctype/doctype/doctype.py:1030
 msgid "A DocType's name should start with a letter and can only consist of letters, numbers, spaces, underscores and hyphens"
 msgstr "DocType 이름은 문자로 시작해야 하며, 문자, 숫자, 공백, 밑줄(_)과 하이픈(-)만 사용할 수 있습니다"
 
@@ -684,12 +684,12 @@ msgstr "추천 게시물에는 커버 이미지가 있어야 합니다"
 msgid "A field with the name {0} already exists in {1}"
 msgstr "{1}에 이미 {0}이라는 이름의 필드가 존재합니다"
 
-#: frappe/core/doctype/file/file.py:388
+#: frappe/core/doctype/file/file.py:409
 #, python-brace-format
 msgid "A file with same name {} already exists"
 msgstr "{} 이름을 가진 파일이 이미 존재합니다"
 
-#: frappe/core/doctype/file/file.py:117 frappe/core/doctype/file/file.py:172
+#: frappe/core/doctype/file/file.py:118 frappe/core/doctype/file/file.py:177
 msgid "A folder cannot have a File URL"
 msgstr "폴더에는 파일 URL을 가질 수 없습니다"
 
@@ -702,6 +702,11 @@ msgstr "사용자가 허용한 후 클라이언트 앱이 접근할 수 있는 �
 #, python-brace-format
 msgid "A new account has been created for you at {0}"
 msgstr "{0}에 귀하의 신규 계정이 생성되었습니다."
+
+#: frappe/core/doctype/user/user.py:595
+#, python-brace-format
+msgid "A pending rename involving {0} is still being applied. Please try again later."
+msgstr ""
 
 #: frappe/automation/doctype/auto_repeat/auto_repeat.py:418
 #, python-brace-format
@@ -1006,7 +1011,7 @@ msgstr "동작 / 라우트"
 msgid "Action Complete"
 msgstr "작업 완료"
 
-#: frappe/model/document.py:3127
+#: frappe/model/document.py:3129
 msgid "Action Failed"
 msgstr "동작 실패"
 
@@ -1265,7 +1270,7 @@ msgstr "쿼리 매개변수 추가"
 msgid "Add Review"
 msgstr "검토 추가"
 
-#: frappe/core/doctype/user/user.py:833
+#: frappe/core/doctype/user/user.py:853
 msgid "Add Roles"
 msgstr "역할 추가"
 
@@ -1571,11 +1576,11 @@ msgstr "관리"
 msgid "Administrator"
 msgstr "관리자"
 
-#: frappe/core/doctype/user/user.py:1265
+#: frappe/core/doctype/user/user.py:1308
 msgid "Administrator Logged In"
 msgstr "관리자가 로그인했습니다"
 
-#: frappe/core/doctype/user/user.py:1259
+#: frappe/core/doctype/user/user.py:1302
 #, python-brace-format
 msgid "Administrator accessed {0} on {1} via IP Address {2}."
 msgstr "관리자가 IP 주소 {2}를 통해 {1}에 {0}에 접근했습니다."
@@ -2112,7 +2117,7 @@ msgstr "사용자가 문서를 볼 수 있도록 허용합니다."
 msgid "Allows users to enable the mask property for any field of the respective doctype."
 msgstr "사용자가 해당 DocType의 모든 필드에 대해 마스크 속성을 활성화하도록 허용합니다."
 
-#: frappe/core/doctype/user/user.py:1067
+#: frappe/core/doctype/user/user.py:1110
 msgid "Already Registered"
 msgstr "이미 등록됨"
 
@@ -2360,7 +2365,7 @@ msgstr "모듈 {0}에 해당하는 앱을 찾을 수 없습니다"
 msgid "App that produced this notification; used to scope app-specific panels. Derived from the reference document when not set explicitly."
 msgstr "이 알림을 생성한 앱입니다. 앱 전용 패널 범위를 지정하는 데 사용됩니다. 명시적으로 설정되지 않은 경우 참조 문서에서 유추됩니다."
 
-#: frappe/__init__.py:1756
+#: frappe/__init__.py:1759
 #, python-brace-format
 msgid "App {0} is not installed"
 msgstr "앱 {0}이(가) 설치되어 있지 않습니다"
@@ -2506,7 +2511,7 @@ msgstr "칭찬"
 msgid "Appreciation"
 msgstr "칭찬"
 
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:111
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:112
 msgid "Approval Required"
 msgstr "승인 필요"
 
@@ -2807,8 +2812,8 @@ msgstr "할당"
 msgid "At least one column is required to show in the grid."
 msgstr "그리드에 표시하려면 최소 한 개의 열이 필요합니다."
 
-#: frappe/__init__.py:782 frappe/core/doctype/communication/email.py:180
-#: frappe/email/__init__.py:189
+#: frappe/__init__.py:784 frappe/core/doctype/communication/email.py:180
+#: frappe/email/__init__.py:191
 msgid "At least one recipient is required"
 msgstr ""
 
@@ -2893,7 +2898,7 @@ msgstr "첨부 대상 필드"
 msgid "Attached To Name"
 msgstr "첨부 대상 이름"
 
-#: frappe/core/doctype/file/file.py:262
+#: frappe/core/doctype/file/file.py:283
 msgid "Attached To Name must be a string or an integer"
 msgstr "첨부 대상 이름은 문자열 또는 정수여야 합니다"
 
@@ -2917,7 +2922,7 @@ msgstr "첨부파일"
 msgid "Attachment Gallery"
 msgstr "첨부파일 갤러리"
 
-#: frappe/core/doctype/doctype/doctype.py:1678 frappe/desk/form/load.py:229
+#: frappe/core/doctype/doctype/doctype.py:1679 frappe/desk/form/load.py:229
 msgid "Attachment Gallery filters must target File."
 msgstr "첨부파일 갤러리 필터는 File을 대상으로 해야 합니다."
 
@@ -2928,7 +2933,7 @@ msgstr "첨부파일 갤러리 필터는 File을 대상으로 해야 합니다."
 msgid "Attachment Limit (MB)"
 msgstr "첨부파일 제한(MB)"
 
-#: frappe/core/doctype/file/file.py:465
+#: frappe/core/doctype/file/file.py:486
 #: frappe/public/js/frappe/form/sidebar/attachments.js:36
 msgid "Attachment Limit Reached"
 msgstr "첨부파일 제한에 도달했습니다"
@@ -3235,11 +3240,11 @@ msgstr "자동 메시지"
 msgid "Automatic"
 msgstr "자동"
 
-#: frappe/email/doctype/email_account/email_account.py:733
+#: frappe/email/doctype/email_account/email_account.py:734
 msgid "Automatic Linking can be activated only for one Email Account."
 msgstr "자동 링크는 이메일 계정 1개에서만 활성화할 수 있습니다."
 
-#: frappe/email/doctype/email_account/email_account.py:727
+#: frappe/email/doctype/email_account/email_account.py:728
 msgid "Automatic Linking can be activated only if Incoming is enabled."
 msgstr "수신(Incoming)이 활성화된 경우에만 자동 링크를 활성화할 수 있습니다."
 
@@ -3278,7 +3283,7 @@ msgstr "아바타"
 #: frappe/desk/doctype/dashboard_chart/dashboard_chart.json:174
 #: frappe/desk/doctype/number_card/number_card.json:55
 #: frappe/desk/doctype/number_card/number_card.json:198
-#: frappe/public/js/frappe/form/controls/password.js:88
+#: frappe/public/js/frappe/form/controls/password.js:90
 #: frappe/public/js/frappe/ui/group_by/group_by.js:21
 msgid "Average"
 msgstr "평균"
@@ -3678,7 +3683,7 @@ msgstr "~로 시작"
 msgid "Beta"
 msgstr "베타"
 
-#: frappe/core/doctype/user/user.py:1282 frappe/utils/password_strength.py:65
+#: frappe/core/doctype/user/user.py:1325 frappe/utils/password_strength.py:65
 msgid "Better add a few more letters or another word"
 msgstr "문자 몇 개를 더 추가하거나 다른 단어를 추가하는 것이 좋습니다"
 
@@ -3983,11 +3988,11 @@ msgstr "일괄 편집"
 msgid "Bulk Edit {0}"
 msgstr "일괄 편집 {0}"
 
-#: frappe/desk/reportview.py:659
+#: frappe/desk/reportview.py:663
 msgid "Bulk Operation Failed"
 msgstr "대량 작업 실패"
 
-#: frappe/desk/reportview.py:664
+#: frappe/desk/reportview.py:668
 msgid "Bulk Operation Successful"
 msgstr "일괄 작업 성공"
 
@@ -4267,7 +4272,7 @@ msgstr "쓰기 가능"
 msgid "Can not rename as column {0} is already present on DocType."
 msgstr "DocType에 이미 {0} 열이 존재하여 이름을 변경할 수 없습니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1141
+#: frappe/core/doctype/doctype/doctype.py:1142
 msgid "Can only change to/from Autoincrement naming rule when there is no data in the doctype"
 msgstr "doctype에 데이터가 없을 때만 자동 증가 명명 규칙으로 변경/복원할 수 있습니다"
 
@@ -4379,12 +4384,12 @@ msgstr "제거할 수 없습니다"
 msgid "Cannot Update After Submit"
 msgstr "제출 후에는 업데이트할 수 없습니다"
 
-#: frappe/core/doctype/file/file.py:802 frappe/utils/file_manager.py:388
+#: frappe/core/doctype/file/file.py:830 frappe/utils/file_manager.py:388
 #, python-brace-format
 msgid "Cannot access file path {0}"
 msgstr "파일 경로 {0}에 접근할 수 없습니다"
 
-#: frappe/core/doctype/file/file.py:155
+#: frappe/core/doctype/file/file.py:156
 msgid "Cannot attach a folder to a document"
 msgstr "폴더를 문서에 첨부할 수 없습니다"
 
@@ -4429,7 +4434,7 @@ msgstr ""
 msgid "Cannot change the sign-in identifier for the frappe provider."
 msgstr ""
 
-#: frappe/core/doctype/doctype/doctype.py:1131
+#: frappe/core/doctype/doctype/doctype.py:1132
 msgid "Cannot change to/from autoincrement autoname in Customize Form"
 msgstr "커스터마이즈 폼에서 자동 증가 autoname으로 변경/복원할 수 없습니다"
 
@@ -4442,7 +4447,7 @@ msgstr "자식 문서({1})에 대해 {0}을(를) 생성할 수 없습니다"
 msgid "Cannot create private workspace of other users"
 msgstr "다른 사용자의 비공개 워크스페이스를 생성할 수 없습니다"
 
-#: frappe/core/doctype/file/file.py:280
+#: frappe/core/doctype/file/file.py:301
 msgid "Cannot delete Home and Attachments folders"
 msgstr "Home 및 Attachments 폴더는 삭제할 수 없습니다"
 
@@ -4536,12 +4541,12 @@ msgstr "표준 필드는 편집할 수 없습니다"
 msgid "Cannot enable {0} for a non-submittable doctype"
 msgstr "제출 불가능한 doctype에는 {0}을(를) 활성화할 수 없습니다"
 
-#: frappe/core/doctype/file/file.py:383
+#: frappe/core/doctype/file/file.py:404
 #, python-brace-format
 msgid "Cannot find file {} on disk"
 msgstr "디스크에서 파일 {}을(를) 찾을 수 없습니다"
 
-#: frappe/core/doctype/file/file.py:747
+#: frappe/core/doctype/file/file.py:775
 msgid "Cannot get file contents of a Folder"
 msgstr "폴더의 파일 내용을 가져올 수 없습니다"
 
@@ -4604,11 +4609,11 @@ msgstr "다른 사용자의 비공개 워크스페이스는 업데이트할 수 
 msgid "Cannot update {0}"
 msgstr "{0}을(를) 업데이트할 수 없습니다"
 
-#: frappe/model/db_query.py:1581
+#: frappe/model/db_query.py:1617
 msgid "Cannot use sub-query here."
 msgstr "여기에서는 서브쿼리를 사용할 수 없습니다."
 
-#: frappe/model/db_query.py:1600
+#: frappe/model/db_query.py:1636
 #, python-brace-format
 msgid "Cannot use {0} in order/group by"
 msgstr "order/group by에서 {0}을(를) 사용할 수 없습니다"
@@ -4898,7 +4903,7 @@ msgstr "자식 DocType은 허용되지 않습니다"
 msgid "Child Doctype"
 msgstr "자식 Doctype"
 
-#: frappe/core/doctype/doctype/doctype.py:1625
+#: frappe/core/doctype/doctype/doctype.py:1626
 #, python-brace-format
 msgid "Child Table {0} for field {1}"
 msgstr "필드 {1}의 하위 테이블 {0}"
@@ -5559,7 +5564,7 @@ msgstr "완료"
 msgid "Complete By"
 msgstr "완료 예정일"
 
-#: frappe/core/doctype/user/user.py:429
+#: frappe/core/doctype/user/user.py:430
 #: frappe/templates/emails/new_user.html:10
 msgid "Complete Registration"
 msgstr "가입 완료"
@@ -5703,8 +5708,8 @@ msgstr "확인"
 msgid "Confirm Access"
 msgstr "액세스 확인"
 
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:92
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:100
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:93
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:101
 msgid "Confirm Deletion of Account"
 msgstr "계정 삭제 확인"
 
@@ -5731,7 +5736,7 @@ msgid "Confirmation Email Template"
 msgstr "확인 이메일 템플릿"
 
 #: frappe/email/doctype/newsletter/newsletter.py:395
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:395
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:401
 msgid "Confirmed"
 msgstr "확인됨"
 
@@ -7273,12 +7278,12 @@ msgstr "기본 워크스페이스"
 msgid "Default display currency"
 msgstr "기본 표시 통화"
 
-#: frappe/core/doctype/doctype/doctype.py:1354
+#: frappe/core/doctype/doctype/doctype.py:1355
 #, python-brace-format
 msgid "Default for 'Check' type of field {0} must be either '0' or '1'"
 msgstr "{0} 필드의 'Check' 유형에 대한 기본값은 '0' 또는 '1'이어야 합니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1367
+#: frappe/core/doctype/doctype/doctype.py:1368
 #, python-brace-format
 msgid "Default value for {0} must be in the list of options."
 msgstr "{0}의 기본값은 옵션 목록에 포함되어야 합니다."
@@ -7502,7 +7507,7 @@ msgstr "삭제된 문서"
 msgid "Deleted Name"
 msgstr "삭제된 이름"
 
-#: frappe/desk/reportview.py:664
+#: frappe/desk/reportview.py:668
 msgid "Deleted all documents successfully"
 msgstr "모든 문서가 성공적으로 삭제되었습니다"
 
@@ -7510,7 +7515,7 @@ msgstr "모든 문서가 성공적으로 삭제되었습니다"
 msgid "Deleted!"
 msgstr "삭제되었습니다!"
 
-#: frappe/desk/reportview.py:641
+#: frappe/desk/reportview.py:645
 #, python-brace-format
 msgid "Deleting {0}"
 msgstr "{0} 삭제 중"
@@ -8047,7 +8052,7 @@ msgstr "다음 상태의 DocStatus가 변경되었습니다:<br><strong>{0}</str
 msgid "DocType"
 msgstr "DocType"
 
-#: frappe/core/doctype/doctype/doctype.py:1556
+#: frappe/core/doctype/doctype/doctype.py:1557
 #, python-brace-format
 msgid "DocType <b>{0}</b> provided for the field <b>{1}</b> must have atleast one Link field"
 msgstr "<b>{1}</b> 필드에 제공된 DocType <b>{0}</b>에는 최소 하나의 링크(Link) 필드가 있어야 합니다"
@@ -8100,11 +8105,11 @@ msgstr "DocType 상태"
 msgid "DocType View"
 msgstr "DocType 보기"
 
-#: frappe/core/doctype/doctype/doctype.py:660
+#: frappe/core/doctype/doctype/doctype.py:661
 msgid "DocType can not be merged"
 msgstr "DocType은 병합할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:654
+#: frappe/core/doctype/doctype/doctype.py:655
 msgid "DocType can only be renamed by Administrator"
 msgstr "DocType은 관리자만 이름을 변경할 수 있습니다"
 
@@ -8148,7 +8153,7 @@ msgstr "DocType {0}은(는) 존재하지 않습니다."
 msgid "DocType {} not found"
 msgstr "DocType {}을(를) 찾을 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1022
+#: frappe/core/doctype/doctype/doctype.py:1023
 msgid "DocType's name should not start or end with whitespace"
 msgstr "DocType 이름은 공백으로 시작하거나 끝날 수 없습니다"
 
@@ -8172,7 +8177,7 @@ msgstr "DocType"
 msgid "Doctype To Sync"
 msgstr "동기화할 DocType"
 
-#: frappe/core/doctype/doctype/doctype.py:1016
+#: frappe/core/doctype/doctype/doctype.py:1017
 #, python-brace-format
 msgid "Doctype name is limited to {0} characters ({1})"
 msgstr "DocType 이름은 {0}자({1})로 제한됩니다"
@@ -8226,22 +8231,22 @@ msgstr "문서 링크"
 msgid "Document Links"
 msgstr "문서 링크"
 
-#: frappe/core/doctype/doctype/doctype.py:1189
+#: frappe/core/doctype/doctype/doctype.py:1190
 #, python-brace-format
 msgid "Document Links Row #{0}: Could not find field {1} in {2} DocType"
 msgstr "문서 링크 행 #{0}: {2} DocType에서 {1} 필드를 찾을 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1209
+#: frappe/core/doctype/doctype/doctype.py:1210
 #, python-brace-format
 msgid "Document Links Row #{0}: Invalid doctype or fieldname."
 msgstr "문서 링크 행 #{0}: 잘못된 DocType 또는 필드명입니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1172
+#: frappe/core/doctype/doctype/doctype.py:1173
 #, python-brace-format
 msgid "Document Links Row #{0}: Parent DocType is mandatory for internal links"
 msgstr "문서 링크 행 #{0}: 내부 링크에는 상위 DocType이 필수입니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1178
+#: frappe/core/doctype/doctype/doctype.py:1179
 #, python-brace-format
 msgid "Document Links Row #{0}: Table Fieldname is mandatory for internal links"
 msgstr "문서 링크 행 #{0}: 내부 링크에는 테이블 필드명이 필수입니다"
@@ -8437,7 +8442,7 @@ msgid "Document Types and Permissions"
 msgstr "문서 유형 및 권한"
 
 #: frappe/core/doctype/submission_queue/submission_queue.py:163
-#: frappe/model/document.py:3198
+#: frappe/model/document.py:3200
 msgid "Document Unlocked"
 msgstr "문서 잠금이 해제되었습니다"
 
@@ -9133,7 +9138,7 @@ msgstr "이메일 계정이 비활성화되었습니다."
 msgid "Email Account Name"
 msgstr "이메일 계정 이름"
 
-#: frappe/core/doctype/user/user.py:736
+#: frappe/core/doctype/user/user.py:756
 msgid "Email Account added multiple times"
 msgstr "이메일 계정이 여러 번 추가되었습니다"
 
@@ -9244,7 +9249,7 @@ msgstr "이메일 큐"
 msgid "Email Queue Recipient"
 msgstr "이메일 큐 수신자"
 
-#: frappe/email/queue.py:161
+#: frappe/email/queue.py:172
 msgid "Email Queue flushing aborted due to too many failures."
 msgstr "실패가 너무 많아 이메일 큐 플러시가 중단되었습니다."
 
@@ -9380,11 +9385,11 @@ msgstr "이메일"
 msgid "Emails Pulled"
 msgstr "검색된 이메일"
 
-#: frappe/email/doctype/email_account/email_account.py:902
+#: frappe/email/doctype/email_account/email_account.py:904
 msgid "Emails are already being pulled from this account."
 msgstr "이 계정에서 이미 이메일을 검색하고 있습니다."
 
-#: frappe/email/queue.py:138
+#: frappe/email/queue.py:149
 msgid "Emails are muted"
 msgstr "이메일이 음소거되었습니다"
 
@@ -9628,7 +9633,7 @@ msgstr "활성화됨"
 msgid "Enabled Scheduler"
 msgstr "스케줄러 활성화됨"
 
-#: frappe/email/doctype/email_account/email_account.py:979
+#: frappe/email/doctype/email_account/email_account.py:981
 #, python-brace-format
 msgid "Enabled email inbox for user {0}"
 msgstr "사용자 {0}의 이메일 수신함을 활성화했습니다"
@@ -9958,7 +9963,7 @@ msgstr "알림 오류"
 msgid "Error in print format on line {0}: {1}"
 msgstr "인쇄 형식의 {0}번째 줄에서 오류: {1}"
 
-#: frappe/desk/search.py:279
+#: frappe/desk/search.py:277
 msgid "Error validating \"Ignore User Permissions\""
 msgstr "\"사용자 권한 무시\" 검증 오류"
 
@@ -10106,7 +10111,7 @@ msgstr "예: {{ subject }}"
 msgid "Excel"
 msgstr "Excel"
 
-#: frappe/public/js/frappe/form/controls/password.js:90
+#: frappe/public/js/frappe/form/controls/password.js:92
 msgid "Excellent"
 msgstr "최고"
 
@@ -10175,7 +10180,7 @@ msgstr "실험적"
 msgid "Expert"
 msgstr "전문가"
 
-#: frappe/core/doctype/security_settings/security_settings.py:124
+#: frappe/core/doctype/security_settings/security_settings.py:122
 msgid "Expiration date must be in the future"
 msgstr "만료일은 미래 날짜여야 합니다"
 
@@ -10436,7 +10441,7 @@ msgstr "토큰 디코딩에 실패했습니다. 유효한 base64 인코딩 토�
 msgid "Failed to decrypt key {0}"
 msgstr "키 {0} 복호화에 실패했습니다"
 
-#: frappe/desk/reportview.py:657
+#: frappe/desk/reportview.py:661
 #, python-brace-format
 msgid "Failed to delete {0} documents: {1}"
 msgstr "{0}개 문서를 삭제하지 못했습니다: {1}"
@@ -10487,7 +10492,7 @@ msgstr "이미지 최적화 실패: {0}"
 msgid "Failed to request login to Frappe Cloud"
 msgstr "Frappe Cloud 로그인 요청 실패"
 
-#: frappe/email/doctype/email_queue/email_queue.py:316
+#: frappe/email/doctype/email_queue/email_queue.py:317
 msgid "Failed to send email with subject:"
 msgstr "다음 제목의 이메일을 보내는 데 실패했습니다:"
 
@@ -10611,11 +10616,11 @@ msgstr "{0}에서 필드를 가져오는 중..."
 msgid "Field"
 msgstr "필드"
 
-#: frappe/core/doctype/doctype/doctype.py:417
+#: frappe/core/doctype/doctype/doctype.py:416
 msgid "Field \"route\" is mandatory for Web Views"
 msgstr "웹 뷰(Web View)에는 \"route\" 필드가 필수입니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1504
+#: frappe/core/doctype/doctype/doctype.py:1505
 msgid "Field \"title\" is mandatory if \"Website Search Field\" is set."
 msgstr "\"웹사이트 검색 필드\"가 설정된 경우 \"title\" 필드는 필수입니다."
 
@@ -10623,7 +10628,7 @@ msgstr "\"웹사이트 검색 필드\"가 설정된 경우 \"title\" 필드는 �
 msgid "Field \"value\" is mandatory. Please specify value to be updated"
 msgstr "\"value\" 필드는 필수입니다. 업데이트할 값을 지정하세요"
 
-#: frappe/desk/search.py:332
+#: frappe/desk/search.py:330
 #, python-brace-format
 msgid "Field <code>{0}</code> not found in {1}"
 msgstr "{1}에서 <code>{0}</code> 필드를 찾을 수 없습니다"
@@ -10633,7 +10638,7 @@ msgstr "{1}에서 <code>{0}</code> 필드를 찾을 수 없습니다"
 msgid "Field Description"
 msgstr "필드 설명"
 
-#: frappe/core/doctype/doctype/doctype.py:1071
+#: frappe/core/doctype/doctype/doctype.py:1072
 msgid "Field Missing"
 msgstr "필드 누락"
 
@@ -10668,7 +10673,7 @@ msgstr "확인할 필드"
 msgid "Field Type"
 msgstr "필드 유형"
 
-#: frappe/desk/reportview.py:185
+#: frappe/desk/reportview.py:189
 msgid "Field not permitted in query"
 msgstr "쿼리에서 허용되지 않는 필드입니다"
 
@@ -10721,12 +10726,12 @@ msgstr "{0} 필드를 찾을 수 없습니다."
 msgid "Fieldname"
 msgstr "필드명"
 
-#: frappe/core/doctype/doctype/doctype.py:272
+#: frappe/core/doctype/doctype/doctype.py:271
 #, python-brace-format
 msgid "Fieldname '{0}' conflicting with a {1} of the name {2} in {3}"
 msgstr "{3}의 {1} {2}와(과) 충돌하는 필드명 '{0}'"
 
-#: frappe/core/doctype/doctype/doctype.py:1070
+#: frappe/core/doctype/doctype/doctype.py:1071
 #, python-brace-format
 msgid "Fieldname called {0} must exist to enable autonaming"
 msgstr "자동 명명을 활성화하려면 {0}이라는 필드명이 존재해야 합니다"
@@ -10754,12 +10759,12 @@ msgstr "{0} 필드명이 여러 번 나타납니다"
 msgid "Fieldname {0} cannot have special characters like {1}"
 msgstr "{0} 필드명에는 {1}과(와) 같은 특수 문자를 사용할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1927
+#: frappe/core/doctype/doctype/doctype.py:1928
 #, python-brace-format
 msgid "Fieldname {0} conflicting with meta object"
 msgstr "메타 객체와 충돌하는 {0} 필드명"
 
-#: frappe/core/doctype/doctype/doctype.py:508
+#: frappe/core/doctype/doctype/doctype.py:507
 #: frappe/public/js/form_builder/utils.js:299
 #, python-brace-format
 msgid "Fieldname {0} is restricted"
@@ -10793,7 +10798,7 @@ msgstr "필드"
 msgid "Fields Multicheck"
 msgstr "필드 다중 선택"
 
-#: frappe/core/doctype/file/file.py:556
+#: frappe/core/doctype/file/file.py:577
 msgid "Fields `file_name` or `file_url` must be set for File"
 msgstr "File의 경우 `file_name` 또는 `file_url` 필드를 설정해야 합니다"
 
@@ -10892,7 +10897,7 @@ msgstr "파일 유형"
 msgid "File URL"
 msgstr "파일 URL"
 
-#: frappe/core/doctype/file/file.py:125
+#: frappe/core/doctype/file/file.py:126
 msgid "File URL is required when copying an existing attachment."
 msgstr "기존 첨부 파일을 복사할 때 파일 URL이 필요합니다."
 
@@ -10900,7 +10905,7 @@ msgstr "기존 첨부 파일을 복사할 때 파일 URL이 필요합니다."
 msgid "File backup is ready"
 msgstr "파일 백업이 준비되었습니다"
 
-#: frappe/core/doctype/file/file.py:805
+#: frappe/core/doctype/file/file.py:833
 #, python-brace-format
 msgid "File name cannot have {0}"
 msgstr "파일 이름에 {0}를 사용할 수 없습니다"
@@ -10909,7 +10914,7 @@ msgstr "파일 이름에 {0}를 사용할 수 없습니다"
 msgid "File not attached"
 msgstr "첨부되지 않은 파일"
 
-#: frappe/core/doctype/file/file.py:925 frappe/public/js/frappe/request.js:195
+#: frappe/core/doctype/file/file.py:953 frappe/public/js/frappe/request.js:195
 #: frappe/utils/file_manager.py:222
 #, python-brace-format
 msgid "File size exceeded the maximum allowed size of {0} MB"
@@ -10919,7 +10924,7 @@ msgstr "파일 크기가 허용 최대 크기인 {0}MB를 초과했습니다"
 msgid "File too big"
 msgstr "파일이 너무 큽니다"
 
-#: frappe/core/doctype/file/file.py:517
+#: frappe/core/doctype/file/file.py:538
 #, python-brace-format
 msgid "File type of {0} is not allowed"
 msgstr "{0} 파일 유형은 허용되지 않습니다"
@@ -10928,7 +10933,7 @@ msgstr "{0} 파일 유형은 허용되지 않습니다"
 msgid "File upload failed."
 msgstr "파일 업로드에 실패했습니다."
 
-#: frappe/core/doctype/file/file.py:504 frappe/core/doctype/file/file.py:572
+#: frappe/core/doctype/file/file.py:525 frappe/core/doctype/file/file.py:593
 #, python-brace-format
 msgid "File {0} does not exist"
 msgstr "{0} 파일이 존재하지 않습니다"
@@ -11207,11 +11212,11 @@ msgstr "실수 정밀도"
 msgid "Fold"
 msgstr "접기"
 
-#: frappe/core/doctype/doctype/doctype.py:1428
+#: frappe/core/doctype/doctype/doctype.py:1429
 msgid "Fold can not be at the end of the form"
 msgstr "Fold는 폼의 마지막에 위치할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1426
+#: frappe/core/doctype/doctype/doctype.py:1427
 msgid "Fold must come before a Section Break"
 msgstr "Fold는 Section Break 앞에 위치해야 합니다"
 
@@ -11229,7 +11234,7 @@ msgstr "폴더 이름"
 msgid "Folder name should not include '/' (slash)"
 msgstr "폴더 이름에는 '/'(슬래시)를 포함할 수 없습니다"
 
-#: frappe/core/doctype/file/file.py:618
+#: frappe/core/doctype/file/file.py:639
 #, python-brace-format
 msgid "Folder {0} is not empty"
 msgstr "{0} 폴더가 비어 있지 않습니다"
@@ -11473,7 +11478,7 @@ msgstr "여러 주소를 입력하려면 각 주소를 다른 줄에 입력하�
 msgid "For updating, you can update only selective columns."
 msgstr "갱신 시 선택된 열만 업데이트할 수 있습니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1771
+#: frappe/core/doctype/doctype/doctype.py:1772
 #, python-brace-format
 msgid "For {0} at level {1} in {2} in row {3}"
 msgstr "{3}행의 {2}에서 레벨 {1}의 {0}"
@@ -11775,7 +11780,7 @@ msgstr "함수 기준"
 msgid "Function {0} is not allowed in this query."
 msgstr "이 쿼리에서는 함수 {0}을(를) 사용할 수 없습니다."
 
-#: frappe/__init__.py:886
+#: frappe/__init__.py:889
 #, python-brace-format
 msgid "Function {0} is not whitelisted."
 msgstr "{0} 함수는 화이트리스트에 등록되지 않았습니다."
@@ -12523,7 +12528,7 @@ msgstr "헤더/푸터 스크립트는 동적 동작을 추가하는 데 사용�
 msgid "Headers"
 msgstr "헤더"
 
-#: frappe/email/email_body.py:333
+#: frappe/email/email_body.py:336
 msgid "Headers must be a dictionary"
 msgstr "Headers는 딕셔너리여야 합니다"
 
@@ -12569,7 +12574,7 @@ msgstr "안녕하세요,"
 #: frappe/public/js/frappe/form/templates/form_sidebar.html:40
 #: frappe/public/js/frappe/form/workflow.js:23
 #: frappe/public/js/frappe/ui/toolbar/navbar.html:87
-#: frappe/public/js/frappe/utils/help.js:27
+#: frappe/public/js/frappe/utils/help.js:31
 msgid "Help"
 msgstr "도움말"
 
@@ -12922,7 +12927,7 @@ msgstr "아직 어떤 작업 공간에도 접근 권한이 없으신 것 같지�
 msgid "ID"
 msgstr "ID"
 
-#: frappe/desk/reportview.py:549
+#: frappe/desk/reportview.py:553
 #: frappe/public/js/frappe/views/reports/report_view.js:1022
 msgctxt "Label of name column in report"
 msgid "ID"
@@ -13019,7 +13024,7 @@ msgstr "Apply Strict User Permission이 체크되고 특정 DocType에 대해 �
 msgid "If Checked workflow status will not override status in list view"
 msgstr "체크된 경우 워크플로우 상태가 목록 보기의 상태를 덮어쓰지 않습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1783
+#: frappe/core/doctype/doctype/doctype.py:1784
 #: frappe/public/js/frappe/roles_editor.js:99
 msgid "If Owner"
 msgstr "소유자인 경우"
@@ -13187,7 +13192,7 @@ msgstr "이 안내가 도움이 되지 않았다면 GitHub Issues에 의견을 �
 msgid "If this email is registered with us, a download link will be sent to it."
 msgstr "이 이메일이 당사에 등록되어 있다면 다운로드 링크가 해당 이메일로 전송됩니다."
 
-#: frappe/core/doctype/user/user.py:1136
+#: frappe/core/doctype/user/user.py:1179
 msgid "If this email is registered with us, we have sent password reset instructions to it. Please check your inbox."
 msgstr "이 이메일이 우리 쪽에 등록되어 있다면 비밀번호 재설정 안내를 발송했습니다. 받은 편지함을 확인해 주세요."
 
@@ -13295,8 +13300,8 @@ msgid "Illegal Document Status for {0}"
 msgstr "{0}에 대해 잘못된 문서 상태입니다"
 
 #: frappe/model/db_query.py:283 frappe/model/db_query.py:772
-#: frappe/model/db_query.py:775 frappe/model/db_query.py:1567
-#: frappe/model/db_query.py:1585
+#: frappe/model/db_query.py:775 frappe/model/db_query.py:1603
+#: frappe/model/db_query.py:1621
 msgid "Illegal SQL Query"
 msgstr "잘못된 SQL 쿼리"
 
@@ -13353,11 +13358,11 @@ msgstr "이미지 보기"
 msgid "Image Width"
 msgstr "이미지 너비"
 
-#: frappe/core/doctype/doctype/doctype.py:1484
+#: frappe/core/doctype/doctype/doctype.py:1485
 msgid "Image field must be a valid fieldname"
 msgstr "이미지 필드는 유효한 필드명이여야 합니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1486
+#: frappe/core/doctype/doctype/doctype.py:1487
 msgid "Image field must be of type Attach Image"
 msgstr "이미지 필드는 Attach Image 유형이어야 합니다"
 
@@ -13681,7 +13686,7 @@ msgstr "숨겨진 열 포함"
 msgid "Include indentation"
 msgstr "들여쓰기 포함"
 
-#: frappe/public/js/frappe/form/controls/password.js:106
+#: frappe/public/js/frappe/form/controls/password.js:108
 msgid "Include symbols, numbers and capital letters in the password"
 msgstr "비밀번호에 기호, 숫자 및 대문자를 포함하세요"
 
@@ -13904,15 +13909,15 @@ msgstr "{0}에 대해 권한 수준이 부족합니다"
 msgid "Insufficient Permission for {0}"
 msgstr "{0}에 대해 권한이 부족합니다"
 
-#: frappe/desk/reportview.py:384
+#: frappe/desk/reportview.py:388
 msgid "Insufficient Permissions for deleting Report"
 msgstr "보고서 삭제 권한이 부족합니다"
 
-#: frappe/desk/reportview.py:344
+#: frappe/desk/reportview.py:348
 msgid "Insufficient Permissions for editing Report"
 msgstr "보고서 편집 권한이 부족합니다"
 
-#: frappe/core/doctype/doctype/doctype.py:445
+#: frappe/core/doctype/doctype/doctype.py:444
 msgid "Insufficient attachment limit"
 msgstr "첨부 파일 한도가 부족합니다"
 
@@ -14087,12 +14092,12 @@ msgstr "잘못된 DocType: {0}"
 msgid "Invalid Doctype"
 msgstr "잘못된 DocType"
 
-#: frappe/core/doctype/doctype/doctype.py:1250
+#: frappe/core/doctype/doctype/doctype.py:1251
 msgid "Invalid Fieldname"
 msgstr "잘못된 필드명"
 
-#: frappe/core/doctype/file/file.py:216 frappe/core/doctype/file/file.py:223
-#: frappe/core/doctype/file/file.py:333 frappe/core/doctype/file/file.py:340
+#: frappe/core/doctype/file/file.py:237 frappe/core/doctype/file/file.py:244
+#: frappe/core/doctype/file/file.py:354 frappe/core/doctype/file/file.py:361
 msgid "Invalid File URL"
 msgstr "잘못된 파일 URL"
 
@@ -14105,12 +14110,12 @@ msgstr "{1} 유형의 {0} 필드에 대해 잘못된 필터 형식입니다. 필
 msgid "Invalid Filter Value"
 msgstr "잘못된 필터 값"
 
-#: frappe/core/doctype/doctype/doctype.py:1671
+#: frappe/core/doctype/doctype/doctype.py:1672
 #, python-brace-format
 msgid "Invalid Filters for field {0}. Filters must be a list of filters, where each filter is a list with four values: doctype, fieldname, operator, and value."
 msgstr "{0} 필드에 대해 잘못된 필터입니다. 필터는 필터 목록이어야 하며, 각 필터는 doctype, fieldname, operator, value 네 가지 값을 가진 목록입니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1661
+#: frappe/core/doctype/doctype/doctype.py:1662
 #, python-brace-format
 msgid "Invalid Filters for field {0}. Filters must be valid JSON."
 msgstr "{0} 필드에 대해 잘못된 필터입니다. 필터는 유효한 JSON이어야 합니다."
@@ -14149,8 +14154,8 @@ msgstr "잘못된 Naming Series: {}"
 msgid "Invalid Operation"
 msgstr "잘못된 작업"
 
-#: frappe/core/doctype/doctype/doctype.py:1619
-#: frappe/core/doctype/doctype/doctype.py:1628
+#: frappe/core/doctype/doctype/doctype.py:1620
+#: frappe/core/doctype/doctype/doctype.py:1629
 msgid "Invalid Option"
 msgstr "잘못된 옵션"
 
@@ -14185,12 +14190,12 @@ msgstr "잘못된 전화번호"
 msgid "Invalid Request"
 msgstr "잘못된 요청"
 
-#: frappe/desk/search.py:28
+#: frappe/desk/search.py:26
 #, python-brace-format
 msgid "Invalid Search Field {0}"
 msgstr "잘못된 검색 필드 {0}"
 
-#: frappe/core/doctype/doctype/doctype.py:1192
+#: frappe/core/doctype/doctype/doctype.py:1193
 msgid "Invalid Table Fieldname"
 msgstr "잘못된 테이블 필드명"
 
@@ -14198,7 +14203,7 @@ msgstr "잘못된 테이블 필드명"
 msgid "Invalid Transition"
 msgstr "잘못된 전환"
 
-#: frappe/core/doctype/file/file.py:351 frappe/model/document.py:2710
+#: frappe/core/doctype/file/file.py:372 frappe/model/document.py:2710
 #: frappe/public/js/frappe/file_uploader/FileUploader.vue:548
 #: frappe/public/js/frappe/widgets/widget_dialog.js:583
 #: frappe/utils/csvutils.py:233 frappe/utils/csvutils.py:254
@@ -14233,15 +14238,19 @@ msgstr "잘못된 웹훅 시크릿"
 msgid "Invalid Website Theme Name"
 msgstr "잘못된 웹사이트 테마 이름"
 
+#: frappe/public/js/frappe/utils/help.js:26
+msgid "Invalid YouTube video ID"
+msgstr ""
+
 #: frappe/utils/legacy_gravatar_cleanup.py:82
 msgid "Invalid action"
 msgstr "잘못된 동작"
 
-#: frappe/desk/reportview.py:170
+#: frappe/desk/reportview.py:174
 msgid "Invalid aggregate function"
 msgstr "잘못된 집계 함수"
 
-#: frappe/desk/reportview.py:210 frappe/desk/reportview.py:213
+#: frappe/desk/reportview.py:214 frappe/desk/reportview.py:217
 #, python-brace-format
 msgid "Invalid aggregate function: {0}"
 msgstr "잘못된 집계 함수: {0}"
@@ -14281,7 +14290,7 @@ msgstr "그룹화에 유효하지 않은 필드"
 msgid "Invalid field name {0}"
 msgstr "잘못된 필드 이름 {0}"
 
-#: frappe/core/doctype/doctype/doctype.py:1079
+#: frappe/core/doctype/doctype/doctype.py:1080
 #, python-brace-format
 msgid "Invalid fieldname '{0}' in autoname"
 msgstr "autoname의 잘못된 필드명 '{0}'"
@@ -14372,7 +14381,7 @@ msgstr "다음 필드에 대한 잘못된 값:"
 msgid "Invalid wkhtmltopdf version"
 msgstr "유효하지 않은 wkhtmltopdf 버전"
 
-#: frappe/core/doctype/doctype/doctype.py:1542
+#: frappe/core/doctype/doctype/doctype.py:1543
 #, python-brace-format
 msgid "Invalid {0} condition"
 msgstr "잘못된 {0} 조건"
@@ -14575,7 +14584,7 @@ msgstr "공개 여부"
 msgid "Is Published Field"
 msgstr "게시 필드 여부"
 
-#: frappe/core/doctype/doctype/doctype.py:1493
+#: frappe/core/doctype/doctype/doctype.py:1494
 msgid "Is Published Field must be a valid fieldname"
 msgstr "'게시 필드'는 유효한 필드명이어야 합니다"
 
@@ -15059,7 +15068,7 @@ msgid "LDAP Username Field"
 msgstr "LDAP 사용자 이름 필드"
 
 #: frappe/integrations/doctype/ldap_settings/ldap_settings.py:310
-#: frappe/integrations/doctype/ldap_settings/ldap_settings.py:431
+#: frappe/integrations/doctype/ldap_settings/ldap_settings.py:433
 msgid "LDAP is not enabled."
 msgstr "LDAP가 활성화되어 있지 않습니다."
 
@@ -15700,7 +15709,7 @@ msgstr "링크 DocType"
 msgid "Link Document Type"
 msgstr "링크 문서 유형"
 
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:404
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:410
 #: frappe/workflow/doctype/workflow_action/workflow_action.py:202
 msgid "Link Expired"
 msgstr "링크 만료됨"
@@ -16534,7 +16543,7 @@ msgstr "사용자당 최대 자동 이메일 보고서"
 msgid "Max signups allowed per hour"
 msgstr "시간당 허용되는 최대 가입 수"
 
-#: frappe/core/doctype/doctype/doctype.py:1320
+#: frappe/core/doctype/doctype/doctype.py:1321
 #, python-brace-format
 msgid "Max width for type Currency is 100px in row {0}"
 msgstr "Currency 유형의 최대 너비는 {0}행에서 100px입니다"
@@ -16545,7 +16554,7 @@ msgstr "Currency 유형의 최대 너비는 {0}행에서 100px입니다"
 msgid "Maximum"
 msgstr "최대"
 
-#: frappe/core/doctype/file/file.py:461
+#: frappe/core/doctype/file/file.py:482
 #, python-brace-format
 msgid "Maximum Attachment Limit of {0} has been reached for {1} {2}."
 msgstr "{1} {2}의 최대 첨부 제한 {0}에 도달했습니다."
@@ -16821,7 +16830,7 @@ msgstr "SEO용 메타 제목"
 msgid "Method"
 msgstr "메서드"
 
-#: frappe/__init__.py:888
+#: frappe/__init__.py:891
 msgid "Method Not Allowed"
 msgstr "허용되지 않는 메서드"
 
@@ -16897,7 +16906,7 @@ msgstr "양"
 msgid "Missing DocType"
 msgstr "누락된 DocType"
 
-#: frappe/core/doctype/doctype/doctype.py:1504
+#: frappe/core/doctype/doctype/doctype.py:1505
 msgid "Missing Field"
 msgstr "누락된 필드"
 
@@ -17720,7 +17729,7 @@ msgstr "새 {0}: {1}"
 msgid "New {} releases for the following apps are available"
 msgstr "다음 앱의 새 {} 릴리스가 있습니다"
 
-#: frappe/core/doctype/user/user.py:829
+#: frappe/core/doctype/user/user.py:849
 #, python-brace-format
 msgid "Newly created user {0} has no roles enabled."
 msgstr "신규 생성된 사용자 {0}에는 활성화된 역할이 없습니다."
@@ -18011,7 +18020,7 @@ msgstr "{0}에 이름이 지정되지 않았습니다"
 msgid "No New notifications"
 msgstr "신규 알림이 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1763
+#: frappe/core/doctype/doctype/doctype.py:1764
 msgid "No Permissions Specified"
 msgstr "지정된 권한 없음"
 
@@ -18051,7 +18060,7 @@ msgstr "결과 없음"
 msgid "No Results found"
 msgstr "검색 결과가 없습니다"
 
-#: frappe/core/doctype/user/user.py:830
+#: frappe/core/doctype/user/user.py:850
 msgid "No Roles Specified"
 msgstr "지정된 역할 없음"
 
@@ -18063,7 +18072,7 @@ msgstr "선택 필드를 찾을 수 없습니다"
 msgid "No Suggestions"
 msgstr "제안 없음"
 
-#: frappe/desk/reportview.py:733
+#: frappe/desk/reportview.py:737
 msgid "No Tags"
 msgstr "태그 없음"
 
@@ -18214,7 +18223,7 @@ msgstr "열 수"
 msgid "No of Rows"
 msgstr ""
 
-#: frappe/__init__.py:1084 frappe/client.py:143 frappe/client.py:185
+#: frappe/__init__.py:1087 frappe/client.py:143 frappe/client.py:185
 #, python-brace-format
 msgid "No permission for {0}"
 msgstr "{0}에 대한 권한이 없습니다"
@@ -18225,7 +18234,7 @@ msgctxt "{0} = verb, {1} = object"
 msgid "No permission to '{0}' {1}"
 msgstr "'{0}' {1}에 대한 권한이 없습니다"
 
-#: frappe/model/db_query.py:1360
+#: frappe/model/db_query.py:1396
 #, python-brace-format
 msgid "No permission to read {0}"
 msgstr "{0} 읽기 권한이 없습니다"
@@ -18338,7 +18347,7 @@ msgstr "정규화된 사본"
 msgid "Normalized Query"
 msgstr "정규화된 쿼리"
 
-#: frappe/core/doctype/user/user.py:1062 frappe/utils/oauth.py:322
+#: frappe/core/doctype/user/user.py:1105 frappe/utils/oauth.py:322
 #: frappe/website/doctype/web_form/web_form.py:854
 #: frappe/website/doctype/web_form/web_form.py:871
 msgid "Not Allowed"
@@ -18377,10 +18386,10 @@ msgstr "비슷하지 않음"
 msgid "Not Linked to any record"
 msgstr "어떤 레코드에도 연결되지 않음"
 
-#: frappe/__init__.py:971 frappe/app.py:402 frappe/desk/calendar.py:28
-#: frappe/geo/utils.py:103
+#: frappe/__init__.py:974 frappe/app.py:402 frappe/desk/calendar.py:28
 #: frappe/public/js/frappe/web_form/webform_script.js:15
 #: frappe/website/doctype/web_form/web_form.py:990
+#: frappe/website/doctype/web_form/web_form.py:993
 #: frappe/website/page_renderers/not_permitted_page.py:22
 #: frappe/www/login.py:208 frappe/www/qrcode.py:22 frappe/www/qrcode.py:25
 #: frappe/www/qrcode.py:37
@@ -18438,7 +18447,7 @@ msgstr "사용되지 않음"
 msgid "Not a valid Comma Separated Value (CSV File)"
 msgstr "올바른 쉼표 구분 값(CSV 파일)이 아닙니다"
 
-#: frappe/core/doctype/user/user.py:227
+#: frappe/core/doctype/user/user.py:228
 msgid "Not a valid User Image."
 msgstr "올바른 사용자 이미지가 아닙니다."
 
@@ -18460,7 +18469,7 @@ msgstr "{0}에 대해 허용되지 않습니다: {1}"
 msgid "Not allowed to attach {0} document, please enable Allow Print For {0} in Print Settings"
 msgstr "{0} 문서 첨부가 허용되지 않습니다. 인쇄 설정에서 {0}에 대한 인쇄 허가를 활성화해 주세요"
 
-#: frappe/core/doctype/doctype/doctype.py:342
+#: frappe/core/doctype/doctype/doctype.py:341
 msgid "Not allowed to create custom Virtual DocType."
 msgstr "커스텀 가상 DocType 생성이 허용되지 않습니다."
 
@@ -18484,7 +18493,7 @@ msgstr "찾을 수 없음"
 msgid "Not in Developer Mode"
 msgstr "개발자 모드 아님"
 
-#: frappe/core/doctype/doctype/doctype.py:337
+#: frappe/core/doctype/doctype/doctype.py:336
 msgid "Not in Developer Mode! Set in site_config.json or make 'Custom' DocType."
 msgstr "개발자 모드가 아닙니다! site_config.json에서 설정하거나 'Custom' DocType을 만들어 주세요."
 
@@ -18499,12 +18508,17 @@ msgstr "개발자 모드가 아닙니다! site_config.json에서 설정하거나
 #: frappe/public/js/frappe/views/kanban/kanban_board.bundle.js:67
 #: frappe/website/doctype/web_form/web_form.py:153
 #: frappe/website/doctype/web_form/web_form.py:939
-#: frappe/website/doctype/web_form/web_form.py:1009
+#: frappe/website/doctype/web_form/web_form.py:1012
 #: frappe/website/js/website.js:97
 msgid "Not permitted"
 msgstr "허용되지 않음"
 
-#: frappe/model/db_query.py:1634
+#: frappe/model/db_query.py:996
+#, python-brace-format
+msgid "Not permitted to filter by {0}"
+msgstr ""
+
+#: frappe/model/db_query.py:1670
 #, python-brace-format
 msgid "Not permitted to sort or group by {0}"
 msgstr "{0}(으)로 정렬하거나 그룹화할 수 없습니다."
@@ -18795,7 +18809,7 @@ msgstr "그룹 수"
 msgid "Number of Queries"
 msgstr "쿼리 수"
 
-#: frappe/core/doctype/doctype/doctype.py:442
+#: frappe/core/doctype/doctype/doctype.py:441
 #: frappe/public/js/frappe/doctype/index.js:66
 #, python-brace-format
 msgid "Number of attachment fields are more than {}, limit updated to {}."
@@ -19091,7 +19105,7 @@ msgstr "{1} 섹션에 이름이 {0}인 하위 페이지가 이미 있습니다. 
 msgid "Only 200 inserts allowed in one request"
 msgstr "하나의 요청당 200개 삽입만 허용됩니다"
 
-#: frappe/email/doctype/email_queue/email_queue.py:94
+#: frappe/email/doctype/email_queue/email_queue.py:95
 msgid "Only Administrator can delete Email Queue"
 msgstr "관리자만 이메일 대기열을 삭제할 수 있습니다"
 
@@ -19112,7 +19126,7 @@ msgstr "관리자만 녹화기를 사용할 수 있습니다"
 msgid "Only Allow Edit For"
 msgstr "편집 허용 대상"
 
-#: frappe/core/doctype/doctype/doctype.py:1598
+#: frappe/core/doctype/doctype/doctype.py:1599
 msgid "Only Options allowed for Data field are:"
 msgstr "Data 필드에 허용되는 옵션만입니다:"
 
@@ -19121,7 +19135,7 @@ msgstr "Data 필드에 허용되는 옵션만입니다:"
 msgid "Only Send Records Updated in Last X Hours"
 msgstr "최근 X시간 동안 업데이트된 레코드만 전송"
 
-#: frappe/core/doctype/file/file.py:202
+#: frappe/core/doctype/file/file.py:223
 msgid "Only System Managers can make this file public."
 msgstr "시스템 관리자만 이 파일을 공개할 수 있습니다."
 
@@ -19163,11 +19177,11 @@ msgstr "주(primary)로 설정할 수 있는 {0}는 하나뿐입니다."
 msgid "Only pending invitations can be resent"
 msgstr "대기 중인 초대만 다시 보낼 수 있습니다"
 
-#: frappe/desk/reportview.py:381
+#: frappe/desk/reportview.py:385
 msgid "Only reports of type Report Builder can be deleted"
 msgstr "Report Builder 유형의 리포트만 삭제할 수 있습니다"
 
-#: frappe/desk/reportview.py:341
+#: frappe/desk/reportview.py:345
 msgid "Only reports of type Report Builder can be edited"
 msgstr "Report Builder 유형의 리포트만 편집할 수 있습니다"
 
@@ -19353,7 +19367,7 @@ msgstr "옵션 2"
 msgid "Option 3"
 msgstr "옵션 3"
 
-#: frappe/core/doctype/doctype/doctype.py:1616
+#: frappe/core/doctype/doctype/doctype.py:1617
 #, python-brace-format
 msgid "Option {0} for field {1} is not a child table"
 msgstr "필드 {1}의 옵션 {0}은(는) 자식 테이블이 아닙니다"
@@ -19394,7 +19408,7 @@ msgstr "선택 사항: 이 식이 참이면 알림이 전송됩니다"
 msgid "Options"
 msgstr "옵션"
 
-#: frappe/core/doctype/doctype/doctype.py:1345
+#: frappe/core/doctype/doctype/doctype.py:1346
 msgid "Options 'Dynamic Link' type of field must point to another Link Field with options as 'DocType'"
 msgstr "'Dynamic Link' 유형의 필드는 옵션이 'DocType'인 다른 링크 필드를 가리켜야 합니다"
 
@@ -19403,7 +19417,7 @@ msgstr "'Dynamic Link' 유형의 필드는 옵션이 'DocType'인 다른 링크 
 msgid "Options Help"
 msgstr "옵션 도움말"
 
-#: frappe/core/doctype/doctype/doctype.py:1638
+#: frappe/core/doctype/doctype/doctype.py:1639
 msgid "Options for Rating field can range from 3 to 10"
 msgstr "평점 필드의 옵션은 3에서 10까지 설정할 수 있습니다"
 
@@ -19411,7 +19425,7 @@ msgstr "평점 필드의 옵션은 3에서 10까지 설정할 수 있습니다"
 msgid "Options for select. Each option on a new line."
 msgstr "select의 옵션. 각 옵션을 새 줄에 입력."
 
-#: frappe/core/doctype/doctype/doctype.py:1361
+#: frappe/core/doctype/doctype/doctype.py:1362
 #, python-brace-format
 msgid "Options for {0} must be set before setting the default value."
 msgstr "{0}의 옵션은 기본값을 설정하기 전에 설정해야 합니다."
@@ -19809,11 +19823,11 @@ msgstr "부모 필드"
 
 #. Label of a Data field in DocType 'DocType'
 #: frappe/core/doctype/doctype/doctype.json:483
-#: frappe/core/doctype/doctype/doctype.py:927
+#: frappe/core/doctype/doctype/doctype.py:928
 msgid "Parent Field (Tree)"
 msgstr "부모 필드 (트리)"
 
-#: frappe/core/doctype/doctype/doctype.py:933
+#: frappe/core/doctype/doctype/doctype.py:934
 msgid "Parent Field must be a valid fieldname"
 msgstr "부모 필드는 유효한 필드명이어야 합니다"
 
@@ -19822,7 +19836,7 @@ msgstr "부모 필드는 유효한 필드명이어야 합니다"
 msgid "Parent Label"
 msgstr "부모 라벨"
 
-#: frappe/core/doctype/doctype/doctype.py:1175
+#: frappe/core/doctype/doctype/doctype.py:1176
 msgid "Parent Missing"
 msgstr "부모 누락"
 
@@ -19908,7 +19922,7 @@ msgstr "수동"
 msgid "Password"
 msgstr "비밀번호"
 
-#: frappe/core/doctype/user/user.py:409 frappe/core/doctype/user/user.py:1138
+#: frappe/core/doctype/user/user.py:410 frappe/core/doctype/user/user.py:1181
 msgid "Password Reset"
 msgstr "비밀번호 재설정"
 
@@ -19943,7 +19957,7 @@ msgstr "이메일 계정에 비밀번호가 없습니다"
 msgid "Password not found for {0} {1} {2}"
 msgstr "{0} {1} {2}의 비밀번호를 찾을 수 없습니다"
 
-#: frappe/core/doctype/user/user.py:1299
+#: frappe/core/doctype/user/user.py:1342
 msgid "Password requirements not met"
 msgstr "비밀번호 요구 사항을 충족하지 못했습니다"
 
@@ -19955,7 +19969,7 @@ msgstr "비밀번호 설정됨"
 msgid "Password size exceeded the maximum allowed size"
 msgstr "비밀번호 크기가 허용 최대 크기를 초과했습니다"
 
-#: frappe/core/doctype/user/user.py:911
+#: frappe/core/doctype/user/user.py:931
 msgid "Password size exceeded the maximum allowed size."
 msgstr "비밀번호 크기가 허용 최대 크기를 초과했습니다."
 
@@ -20183,8 +20197,8 @@ msgstr "권한 유형"
 msgid "Permissions"
 msgstr "권한"
 
-#: frappe/core/doctype/doctype/doctype.py:1854
-#: frappe/core/doctype/doctype/doctype.py:1864
+#: frappe/core/doctype/doctype/doctype.py:1855
+#: frappe/core/doctype/doctype/doctype.py:1865
 msgid "Permissions Error"
 msgstr "권한 오류"
 
@@ -20352,7 +20366,7 @@ msgstr "이메일에 제목을 추가해 주세요"
 msgid "Please add a valid comment."
 msgstr "유효한 댓글을 추가해 주세요."
 
-#: frappe/core/doctype/user/user.py:1109
+#: frappe/core/doctype/user/user.py:1152
 msgid "Please ask your administrator to verify your sign-up"
 msgstr "관리자에게 가입을 검증해 달라고 요청해 주세요"
 
@@ -20382,7 +20396,7 @@ msgstr "대시보드 차트에 설정된 필터 값을 확인해 주세요: {}"
 msgid "Please check the value of \"Fetch From\" set for field {0}"
 msgstr "필드 {0}에 설정된 \"Fetch From\" 값을 확인해 주세요"
 
-#: frappe/core/doctype/user/user.py:1107
+#: frappe/core/doctype/user/user.py:1150
 msgid "Please check your email for verification"
 msgstr "검증을 위해 이메일을 확인해 주세요"
 
@@ -20628,7 +20642,7 @@ msgstr "유효한 날짜 필터를 선택해 주세요"
 msgid "Please select applicable Doctypes"
 msgstr "해당 Doctypes를 선택해 주세요"
 
-#: frappe/model/db_query.py:1596
+#: frappe/model/db_query.py:1632
 #, python-brace-format
 msgid "Please select atleast 1 column from {0} to sort/group"
 msgstr "정렬/그룹화를 위해 {0}에서 최소 1개의 열을 선택해 주세요"
@@ -20672,7 +20686,7 @@ msgstr "필터를 설정해 주세요"
 msgid "Please set filters value in Report Filter table."
 msgstr "리포트 필터 테이블에서 필터 값을 설정해 주세요."
 
-#: frappe/model/naming.py:569
+#: frappe/model/naming.py:572
 msgid "Please set the document name"
 msgstr "문서 이름을 설정해 주세요"
 
@@ -20692,7 +20706,7 @@ msgstr "인증 방법으로 설정하기 전에 SMS 설정을 통해 SMS를 설�
 msgid "Please setup a message first"
 msgstr "먼저 메시지를 설정해 주세요"
 
-#: frappe/core/doctype/user/user.py:374
+#: frappe/core/doctype/user/user.py:375
 msgid "Please setup default outgoing Email Account from Settings > Email Account"
 msgstr "설정 > 이메일 계정에서 기본 발신용 이메일 계정을 설정해 주세요"
 
@@ -20883,12 +20897,12 @@ msgstr "{0} 아래 분류된 게시물"
 msgid "Precision"
 msgstr "정밀도"
 
-#: frappe/core/doctype/doctype/doctype.py:1647
+#: frappe/core/doctype/doctype/doctype.py:1648
 #, python-brace-format
 msgid "Precision ({0}) for {1} cannot be greater than its length ({2})."
 msgstr "{1}의 정밀도({0})는 길이({2})보다 클 수 없습니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1378
+#: frappe/core/doctype/doctype/doctype.py:1379
 msgid "Precision should be between 1 and 6"
 msgstr "정밀도는 1과 6 사이여야 합니다"
 
@@ -21355,7 +21369,7 @@ msgstr "그럼에도 진행"
 msgid "Processing"
 msgstr "처리 중"
 
-#: frappe/email/doctype/email_queue/email_queue.py:477
+#: frappe/email/doctype/email_queue/email_queue.py:507
 msgid "Processing..."
 msgstr "처리 중..."
 
@@ -21425,7 +21439,7 @@ msgstr "속성 유형"
 msgid "Protect Attached Files"
 msgstr "첨부 파일 보호"
 
-#: frappe/core/doctype/file/file.py:647
+#: frappe/core/doctype/file/file.py:675
 msgid "Protected File"
 msgstr "보호된 파일"
 
@@ -21483,7 +21497,7 @@ msgstr "공개 파일 (MB)"
 msgid "Public Files Backup:"
 msgstr "공개 파일 백업:"
 
-#: frappe/core/doctype/security_settings/security_settings.py:104
+#: frappe/core/doctype/security_settings/security_settings.py:102
 msgid "Public Policy URL must start with https://"
 msgstr "공개 정책 URL은 https://로 시작해야 합니다"
 
@@ -22106,7 +22120,7 @@ msgstr "레코더 제안 인덱스"
 msgid "Records for following doctypes will be filtered"
 msgstr "다음 DocType의 레코드가 필터링됩니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1586
+#: frappe/core/doctype/doctype/doctype.py:1587
 msgid "Recursive Fetch From"
 msgstr "재귀적 가져오기 원본"
 
@@ -22445,7 +22459,7 @@ msgstr "새로고침 중"
 msgid "Refreshing..."
 msgstr "새로고침 중..."
 
-#: frappe/core/doctype/user/user.py:1069
+#: frappe/core/doctype/user/user.py:1112
 msgid "Registered but disabled"
 msgstr "등록되었지만 비활성화됨"
 
@@ -22628,7 +22642,7 @@ msgstr "필드명 이름 변경"
 msgid "Rename {0}"
 msgstr "{0} 이름 변경"
 
-#: frappe/core/doctype/doctype/doctype.py:702
+#: frappe/core/doctype/doctype/doctype.py:703
 msgid "Renamed files and replaced code in controllers, please check!"
 msgstr "파일 이름을 변경하고 컨트롤러의 코드를 대체했습니다. 확인해 주세요!"
 
@@ -22872,7 +22886,7 @@ msgstr "보고서 유형"
 msgid "Report View"
 msgstr "보고서 보기"
 
-#: frappe/core/doctype/doctype/doctype.py:1829
+#: frappe/core/doctype/doctype/doctype.py:1830
 msgid "Report cannot be set for Single types"
 msgstr "단일 유형에는 보고서를 설정할 수 없습니다"
 
@@ -22916,7 +22930,7 @@ msgstr "10개 이상의 열이 있는 보고서는 가로 모드가 더 좋습�
 msgid "Report {0}"
 msgstr "보고서 {0}"
 
-#: frappe/desk/reportview.py:388
+#: frappe/desk/reportview.py:392
 #, python-brace-format
 msgid "Report {0} deleted"
 msgstr "보고서 {0} 삭제됨"
@@ -22926,7 +22940,7 @@ msgstr "보고서 {0} 삭제됨"
 msgid "Report {0} is disabled"
 msgstr "보고서 {0}이(가) 비활성화되어 있습니다"
 
-#: frappe/desk/reportview.py:365
+#: frappe/desk/reportview.py:369
 #, python-brace-format
 msgid "Report {0} saved"
 msgstr "보고서 {0} 저장됨"
@@ -23443,7 +23457,7 @@ msgstr "역할 프로필"
 msgid "Role and Level"
 msgstr "역할 및 레벨"
 
-#: frappe/core/doctype/user/user.py:323
+#: frappe/core/doctype/user/user.py:324
 #, python-brace-format
 msgid "Role has been set as per the user type {0}"
 msgstr "사용자 유형 {0}에 따라 역할이 설정되었습니다"
@@ -23572,8 +23586,8 @@ msgstr "행"
 msgid "Row #"
 msgstr "행 #"
 
-#: frappe/core/doctype/doctype/doctype.py:1852
-#: frappe/core/doctype/doctype/doctype.py:1862
+#: frappe/core/doctype/doctype/doctype.py:1853
+#: frappe/core/doctype/doctype/doctype.py:1863
 #, python-brace-format
 msgid "Row # {0}: Non administrator user can not set the role {1} to the custom doctype"
 msgstr "행 # {0}: 관리자가 아닌 사용자는 사용자 정의 DocType에 역할 {1}을(를) 설정할 수 없습니다"
@@ -23583,7 +23597,7 @@ msgstr "행 # {0}: 관리자가 아닌 사용자는 사용자 정의 DocType에 
 msgid "Row #{0}:"
 msgstr "행 #{0}:"
 
-#: frappe/core/doctype/doctype/doctype.py:503
+#: frappe/core/doctype/doctype/doctype.py:502
 #, python-brace-format
 msgid "Row #{}: Fieldname is required"
 msgstr "행 #{}: 필드명이 필요합니다"
@@ -24218,7 +24232,7 @@ msgstr "다음에 대한 검색 결과"
 msgid "Search by filename or extension"
 msgstr "파일명 또는 확장자로 검색"
 
-#: frappe/core/doctype/doctype/doctype.py:1445
+#: frappe/core/doctype/doctype/doctype.py:1446
 #, python-brace-format
 msgid "Search field {0} is not valid"
 msgstr "검색 필드 {0}이(가) 유효하지 않습니다"
@@ -24320,11 +24334,11 @@ msgstr "섹션 제목"
 msgid "Section must have at least one column"
 msgstr "섹션에는 최소 한 개의 열이 필요합니다"
 
-#: frappe/core/doctype/user/user.py:1466
+#: frappe/core/doctype/user/user.py:1509
 msgid "Security Alert: Your account is being impersonated"
 msgstr "보안 경고: 귀하의 계정이 사칭되고 있습니다"
 
-#: frappe/core/doctype/user/user.py:296
+#: frappe/core/doctype/user/user.py:297
 msgid "Security Alert: Your password has been changed."
 msgstr "보안 경고: 비밀번호가 변경되었습니다."
 
@@ -24645,11 +24659,11 @@ msgstr "속성을 편집할 필드를 선택하세요."
 msgid "Select a group {0} first."
 msgstr "먼저 그룹 {0}을(를) 선택하세요."
 
-#: frappe/core/doctype/doctype/doctype.py:1962
+#: frappe/core/doctype/doctype/doctype.py:1963
 msgid "Select a valid Sender Field for creating documents from Email"
 msgstr "이메일로부터 문서를 생성하려면 유효한 발신자 필드를 선택하세요"
 
-#: frappe/core/doctype/doctype/doctype.py:1946
+#: frappe/core/doctype/doctype/doctype.py:1947
 msgid "Select a valid Subject field for creating documents from Email"
 msgstr "이메일로부터 문서를 생성하려면 유효한 제목 필드를 선택하세요"
 
@@ -24972,7 +24986,7 @@ msgstr "발신자 이메일"
 msgid "Sender Email Field"
 msgstr "발신자 이메일 필드"
 
-#: frappe/core/doctype/doctype/doctype.py:1965
+#: frappe/core/doctype/doctype/doctype.py:1966
 msgid "Sender Field should have Email in options"
 msgstr "발신자 필드의 옵션에 Email이 포함되어야 합니다"
 
@@ -25069,7 +25083,7 @@ msgstr "{}의 시리즈가 업데이트되었습니다"
 msgid "Series counter for {} updated to {} successfully"
 msgstr "{}의 시리즈 카운터가 {}으로(로) 성공적으로 업데이트되었습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1103
+#: frappe/core/doctype/doctype/doctype.py:1104
 #: frappe/core/doctype/document_naming_settings/document_naming_settings.py:170
 #, python-brace-format
 msgid "Series {0} already used in {1}"
@@ -25873,7 +25887,7 @@ msgstr "사이드바 및 댓글"
 msgid "Sign Up and Confirmation"
 msgstr "가입 및 확인"
 
-#: frappe/core/doctype/user/user.py:1062
+#: frappe/core/doctype/user/user.py:1105
 msgid "Sign Up is disabled"
 msgstr "회원가입이 비활성화되어 있습니다"
 
@@ -26206,7 +26220,7 @@ msgstr "정렬 옵션"
 msgid "Sort Order"
 msgstr "정렬 순서"
 
-#: frappe/core/doctype/doctype/doctype.py:1528
+#: frappe/core/doctype/doctype/doctype.py:1529
 #, python-brace-format
 msgid "Sort field {0} must be a valid fieldname"
 msgstr "정렬 필드 {0}은(는) 유효한 필드명이어야 합니다"
@@ -26285,7 +26299,7 @@ msgstr "이 폼을 임베드할 수 있는 도메인 또는 오리진을 지정�
 msgid "Splash Image"
 msgstr "스플래시 이미지"
 
-#: frappe/desk/reportview.py:478
+#: frappe/desk/reportview.py:482
 #: frappe/public/js/frappe/web_form/web_form_list.js:197
 #: frappe/templates/print_formats/standard_macros.html:44
 msgid "Sr"
@@ -26322,7 +26336,7 @@ msgstr "표준"
 msgid "Standard DocType can not be deleted."
 msgstr "표준 DocType은 삭제할 수 없습니다."
 
-#: frappe/core/doctype/doctype/doctype.py:230
+#: frappe/core/doctype/doctype/doctype.py:229
 msgid "Standard DocType cannot have default print format, use Customize Form"
 msgstr "표준 DocType에는 기본 인쇄 형식을 사용할 수 없으며, 폼 사용자 정의를 사용하세요"
 
@@ -26342,11 +26356,11 @@ msgstr "표준 인쇄 형식은 업데이트할 수 없습니다"
 msgid "Standard Print Style cannot be changed. Please duplicate to edit."
 msgstr "표준 인쇄 스타일은 변경할 수 없습니다. 편집하려면 복제하세요."
 
-#: frappe/desk/reportview.py:378
+#: frappe/desk/reportview.py:382
 msgid "Standard Reports cannot be deleted"
 msgstr "표준 보고서는 삭제할 수 없습니다"
 
-#: frappe/desk/reportview.py:338
+#: frappe/desk/reportview.py:342
 msgid "Standard Reports cannot be edited"
 msgstr "표준 보고서는 편집할 수 없습니다"
 
@@ -26649,7 +26663,7 @@ msgstr "직선형 키 배열은 추측하기 쉽습니다"
 msgid "Strip EXIF tags from uploaded images"
 msgstr "업로드된 이미지에서 EXIF 태그 제거"
 
-#: frappe/public/js/frappe/form/controls/password.js:89
+#: frappe/public/js/frappe/form/controls/password.js:91
 msgid "Strong"
 msgstr "강함"
 
@@ -26724,7 +26738,7 @@ msgstr "제목"
 msgid "Subject Field"
 msgstr "제목 필드"
 
-#: frappe/core/doctype/doctype/doctype.py:1955
+#: frappe/core/doctype/doctype/doctype.py:1956
 msgid "Subject Field type should be Data, Text, Long Text, Small Text, Text Editor"
 msgstr "제목 필드 유형은 Data, Text, Long Text, Small Text, Text Editor여야 합니다"
 
@@ -26993,7 +27007,7 @@ msgstr "최적화 제안"
 msgid "Suggested Indexes"
 msgstr "제안된 인덱스"
 
-#: frappe/core/doctype/user/user.py:720
+#: frappe/core/doctype/user/user.py:740
 #, python-brace-format
 msgid "Suggested Username: {0}"
 msgstr "제안된 사용자 이름: {0}"
@@ -27426,7 +27440,7 @@ msgstr "테이블 필드"
 msgid "Table Fieldname"
 msgstr "테이블 필드명"
 
-#: frappe/core/doctype/doctype/doctype.py:1181
+#: frappe/core/doctype/doctype/doctype.py:1182
 msgid "Table Fieldname Missing"
 msgstr "테이블 필드명 누락"
 
@@ -27444,7 +27458,7 @@ msgstr "테이블 HTML"
 msgid "Table MultiSelect"
 msgstr "테이블 다중 선택"
 
-#: frappe/desk/search.py:349
+#: frappe/desk/search.py:347
 #, python-brace-format
 msgid "Table MultiSelect requires a table with at least one Link field, but none was found in {0}"
 msgstr "테이블 다중 선택에는 최소 한 개의 Link 필드가 있는 테이블이 필요하지만, {0}에서 찾지 못했습니다"
@@ -27570,7 +27584,7 @@ msgstr "템플릿 경고"
 msgid "Templates"
 msgstr "템플릿"
 
-#: frappe/core/doctype/user/user.py:1075
+#: frappe/core/doctype/user/user.py:1118
 msgid "Temporarily Disabled"
 msgstr "일시 비활성화"
 
@@ -27694,12 +27708,12 @@ msgstr "Google Cloud Console의 <a href=\"https://console.cloud.google.com/apis/
 msgid "The Condition '{0}' is invalid"
 msgstr "조건 '{0}'이(가) 유효하지 않습니다"
 
-#: frappe/core/doctype/file/file.py:983
+#: frappe/core/doctype/file/file.py:1011
 msgid "The File URL does not belong to this File record"
 msgstr "이 파일 URL은 이 File 레코드에 속하지 않습니다"
 
-#: frappe/core/doctype/file/file.py:216 frappe/core/doctype/file/file.py:223
-#: frappe/core/doctype/file/file.py:333 frappe/core/doctype/file/file.py:339
+#: frappe/core/doctype/file/file.py:237 frappe/core/doctype/file/file.py:244
+#: frappe/core/doctype/file/file.py:354 frappe/core/doctype/file/file.py:360
 msgid "The File URL you've entered is incorrect"
 msgstr "입력하신 파일 URL이 올바르지 않습니다"
 
@@ -27711,7 +27725,7 @@ msgstr "다음 예약 날짜는 종료 날짜보다 늦을 수 없습니다."
 msgid "The Push Relay Server URL key (`push_relay_server_url`) is missing in your site config"
 msgstr "사이트 구성에 Push Relay Server URL 키(`push_relay_server_url`)가 없습니다"
 
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:366
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:372
 msgid "The User record for this request has been auto-deleted due to inactivity by system admins."
 msgstr "이 요청의 User 레코드가 시스템 관리자에 의해 비활성으로 인해 자동으로 삭제되었습니다."
 
@@ -27779,17 +27793,17 @@ msgstr "선택한 문서 유형이 자식 테이블이므로 부모 문서 유�
 msgid "The email button is enabled for the user in the document."
 msgstr "문서에서 사용자에게 이메일 버튼이 활성화되어 있습니다."
 
-#: frappe/desk/search.py:361
+#: frappe/desk/search.py:359
 #, python-brace-format
 msgid "The field {0} in {1} does not allow ignoring user permissions"
 msgstr "{1}의 필드 {0}은(는) 사용자 권한 무시 허용이 되지 않습니다"
 
-#: frappe/desk/search.py:374
+#: frappe/desk/search.py:372
 #, python-brace-format
 msgid "The field {0} in {1} links to {2} and not {3}"
 msgstr "{1}의 필드 {0}은(는) {2}(으)로 링크되며 {3}이(가) 아닙니다"
 
-#: frappe/core/doctype/file/file.py:265
+#: frappe/core/doctype/file/file.py:286
 msgid "The fieldname you've specified in Attached To Field is invalid"
 msgstr "Attached To Field에 지정하신 필드명이 유효하지 않습니다"
 
@@ -27856,7 +27870,7 @@ msgstr "계정의 비밀번호가 만료되었습니다."
 msgid "The print button is enabled for the user in the document."
 msgstr "문서에서 사용자에게 인쇄 버튼이 활성화됩니다."
 
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:396
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:402
 #, python-brace-format
 msgid "The process for deletion of {0} data associated with {1} has been initiated."
 msgstr "{1}와(과) 관련된 {0} 데이터 삭제 프로세스가 시작되었습니다."
@@ -27873,11 +27887,11 @@ msgstr "Google Cloud Console의 <a href=\"https://console.cloud.google.com/iam-a
 msgid "The report you requested has been generated.<br><br>Click here to download:<br><a href='{0}'>{0}</a><br><br>This link will expire in {1} hours."
 msgstr "요청하신 리포트가 생성되었습니다.<br><br>여기를 클릭하여 다운로드하세요:<br><a href='{0}'>{0}</a><br><br>이 링크는 {1}시간 후에 만료됩니다."
 
-#: frappe/core/doctype/user/user.py:1033
+#: frappe/core/doctype/user/user.py:1053
 msgid "The reset password link has been expired"
 msgstr "비밀번호 재설정 링크가 만료되었습니다"
 
-#: frappe/core/doctype/user/user.py:1035
+#: frappe/core/doctype/user/user.py:1055
 msgid "The reset password link has either been used before or is invalid"
 msgstr "비밀번호 재설정 링크가 이전에 사용되었거나 유효하지 않습니다"
 
@@ -28000,7 +28014,7 @@ msgstr "동일한 필터를 가진 {0}이(가) 이미 대기열에 있습니다:
 msgid "There can be only 9 Page Break fields in a Web Form"
 msgstr "웹 양식에는 페이지 나누기 필드를 최대 9개까지만 추가할 수 있습니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1421
+#: frappe/core/doctype/doctype/doctype.py:1422
 msgid "There can be only one Fold in a form"
 msgstr "양식에는 접기(Fold)가 하나만 있을 수 있습니다"
 
@@ -28017,7 +28031,7 @@ msgstr "내보낼 데이터가 없습니다"
 msgid "There is nothing new to show you right now."
 msgstr "현재 새로 표시할 항목이 없습니다."
 
-#: frappe/core/doctype/file/file.py:799 frappe/utils/file_manager.py:384
+#: frappe/core/doctype/file/file.py:827 frappe/utils/file_manager.py:384
 #, python-brace-format
 msgid "There is some problem with the file url: {0}"
 msgstr "파일 URL에 문제가 있습니다: {0}"
@@ -28093,11 +28107,11 @@ msgstr "서드파티 인증"
 msgid "This Currency is disabled. Enable to use in transactions"
 msgstr "이 통화는 비활성화되어 있습니다. 거래에서 사용하려면 활성화하세요"
 
-#: frappe/geo/utils.py:90
+#: frappe/geo/utils.py:86
 msgid "This Doctype does not contain latitude and longitude fields"
 msgstr "이 DocType에는 위도 및 경도 필드가 없습니다"
 
-#: frappe/geo/utils.py:73
+#: frappe/geo/utils.py:70
 msgid "This Doctype does not contain location fields"
 msgstr "이 DocType에는 위치 필드가 없습니다"
 
@@ -28109,7 +28123,7 @@ msgstr "이 카나반 보드는 비공개입니다"
 msgid "This Month"
 msgstr "이번 달"
 
-#: frappe/core/doctype/file/file.py:521
+#: frappe/core/doctype/file/file.py:542
 msgid "This PDF cannot be uploaded as it contains unsafe content."
 msgstr "이 PDF는 안전하지 않은 내용을 포함하고 있어 업로드할 수 없습니다."
 
@@ -28137,7 +28151,7 @@ msgstr "올해"
 msgid "This action is irreversible. Do you wish to continue?"
 msgstr "이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?"
 
-#: frappe/__init__.py:967
+#: frappe/__init__.py:970
 #, python-brace-format
 msgid "This action is only allowed for {}"
 msgstr "이 작업은 {}에게만 허용됩니다"
@@ -28166,7 +28180,7 @@ msgstr "이것이 설정되면 이 차트는 모든 사용자에게 제공됩니
 msgid "This doctype has no orphan fields to trim"
 msgstr "이 doctype에는 정리할 고아 필드가 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1049
+#: frappe/core/doctype/doctype/doctype.py:1050
 msgid "This doctype has pending migrations, run 'bench migrate' before modifying the doctype to avoid losing changes."
 msgstr "이 doctype에는 대기 중인 마이그레이션이 있습니다. 변경 사항을 잃지 않으려면 doctype을 수정하기 전에 'bench migrate'를 실행하세요."
 
@@ -28229,8 +28243,8 @@ msgid "This field will appear only if the fieldname defined here has value OR th
 "eval:doc.age&gt;18"
 msgstr "여기에 정의된 필드 이름에 값이 있거나 규칙이 참인 경우에만 이 필드가 표시됩니다 (예시):\nmyfield\neval:doc.myfield=='My Value'\neval:doc.age&gt;18"
 
-#: frappe/core/doctype/file/file.py:646
-msgid "This file is attached to a protected document and cannot be deleted."
+#: frappe/core/doctype/file/file.py:674
+msgid "This file is attached to a protected document and cannot be changed or deleted."
 msgstr "이 파일은 보호된 문서에 첨부되어 있어 삭제할 수 없습니다."
 
 #: frappe/public/js/frappe/file_uploader/FilePreview.vue:76
@@ -28311,7 +28325,7 @@ msgstr "이것은 일반적으로 사용되는 비밀번호와 유사합니다."
 msgid "This is the number of the last created transaction with this prefix"
 msgstr "이것은 이 접두사를 가진 마지막 생성된 거래의 번호입니다"
 
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:405
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:411
 msgid "This link has already been activated for verification."
 msgstr "이 링크는 인증을 위해 이미 활성화되었습니다."
 
@@ -28351,7 +28365,7 @@ msgstr "이 리포트는 {0}에 생성되었습니다"
 msgid "This report was generated {0}."
 msgstr "이 리포트는 {0}에 생성되었습니다."
 
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:118
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:119
 msgid "This request has not yet been approved by the user."
 msgstr "이 요청은 아직 사용자에 의해 승인되지 않았습니다."
 
@@ -28411,7 +28425,7 @@ msgstr "이것은 이 투어를 초기화하고 모든 사용자에게 표시합
 msgid "This will terminate the job immediately and might be dangerous, are you sure? "
 msgstr "이 작업은 즉시 종료되며 위험할 수 있습니다. 계속하시겠습니까? "
 
-#: frappe/core/doctype/user/user.py:1308
+#: frappe/core/doctype/user/user.py:1351
 msgid "Throttled"
 msgstr "스로틀링됨"
 
@@ -28561,11 +28575,11 @@ msgstr "타임라인 링크"
 msgid "Timeline Name"
 msgstr "타임라인 이름"
 
-#: frappe/core/doctype/doctype/doctype.py:1516
+#: frappe/core/doctype/doctype/doctype.py:1517
 msgid "Timeline field must be a Link or Dynamic Link"
 msgstr "타임라인 필드는 Link 또는 Dynamic Link여야 합니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1512
+#: frappe/core/doctype/doctype/doctype.py:1513
 msgid "Timeline field must be a valid fieldname"
 msgstr "타임라인 필드는 유효한 필드명이어야 합니다"
 
@@ -28666,7 +28680,7 @@ msgstr "제목 필드"
 msgid "Title Prefix"
 msgstr "제목 접두사"
 
-#: frappe/core/doctype/doctype/doctype.py:1453
+#: frappe/core/doctype/doctype/doctype.py:1454
 msgid "Title field must be a valid fieldname"
 msgstr "제목 필드는 유효한 필드명이어야 합니다"
 
@@ -28910,7 +28924,7 @@ msgstr "대기 중인 백그라운드 작업이 너무 많습니다 ({0}). 잠�
 msgid "Too many requests. Please try again later."
 msgstr "요청이 너무 많습니다. 나중에 다시 시도해 주세요."
 
-#: frappe/core/doctype/user/user.py:1077
+#: frappe/core/doctype/user/user.py:1120
 msgid "Too many users signed up recently, so the registration is disabled. Please try back in an hour"
 msgstr "최근 가입한 사용자가 많아 등록이 비활성화되었습니다. 1시간 후에 다시 시도해 주세요"
 
@@ -29418,7 +29432,7 @@ msgstr "사용자가 액세스를 허용하면 인증 코드를 받고 실패 �
 msgid "URL"
 msgstr "URL"
 
-#: frappe/core/doctype/security_settings/security_settings.py:116
+#: frappe/core/doctype/security_settings/security_settings.py:114
 msgid "URL contact must start with https://"
 msgstr "URL 연락처는 https://로 시작해야 합니다"
 
@@ -29427,7 +29441,7 @@ msgstr "URL 연락처는 https://로 시작해야 합니다"
 msgid "URL for documentation or help"
 msgstr "문서나 도움말용 URL"
 
-#: frappe/core/doctype/file/file.py:350
+#: frappe/core/doctype/file/file.py:371
 msgid "URL must start with http:// or https://"
 msgstr "URL은 http:// 또는 https://로 시작해야 합니다"
 
@@ -29480,7 +29494,7 @@ msgstr "이메일 계정이 없어 메일을 보낼 수 없습니다. 설정 > E
 msgid "Unable to update event"
 msgstr "이벤트를 업데이트할 수 없습니다"
 
-#: frappe/core/doctype/file/file.py:610
+#: frappe/core/doctype/file/file.py:631
 #, python-brace-format
 msgid "Unable to write file format for {0}"
 msgstr "{0}의 파일 형식을 쓸 수 없습니다"
@@ -29592,7 +29606,7 @@ msgstr "모두 선택 해제"
 msgid "Unshared"
 msgstr "공유 해제"
 
-#: frappe/email/queue.py:67
+#: frappe/email/queue.py:70
 msgid "Unsubscribe"
 msgstr "구독 해제"
 
@@ -29612,7 +29626,7 @@ msgstr "구독 취소 매개변수"
 #: frappe/contacts/doctype/contact/contact.json:169
 #: frappe/core/doctype/user/user.json:184
 #: frappe/email/doctype/email_group_member/email_group_member.json:39
-#: frappe/email/queue.py:123
+#: frappe/email/queue.py:134
 msgid "Unsubscribed"
 msgstr "구독 해제됨"
 
@@ -29759,7 +29773,7 @@ msgctxt "Freeze message while updating a document"
 msgid "Updating"
 msgstr "업데이트 중"
 
-#: frappe/email/doctype/email_queue/email_queue.py:476
+#: frappe/email/doctype/email_queue/email_queue.py:506
 msgid "Updating Email Queue Statuses. The emails will be picked up in the next scheduled run."
 msgstr "이메일 큐 상태를 업데이트하고 있습니다. 이메일은 다음 예약 실행에서 처리됩니다."
 
@@ -30268,17 +30282,17 @@ msgstr "이메일 주소 {0}을(를) 가진 사용자가 존재하지 않습니�
 msgid "User with email: {0} does not exist in the system. Please ask 'System Administrator' to create the user for you."
 msgstr "이메일: {0}인 사용자는 시스템에 존재하지 않습니다. 'System Administrator'에게 사용자를 만들어 달라고 요청해 주세요."
 
-#: frappe/core/doctype/user/user.py:487
+#: frappe/core/doctype/user/user.py:488
 #, python-brace-format
 msgid "User {0} cannot be deleted"
 msgstr "사용자 {0}은(는) 삭제할 수 없습니다"
 
-#: frappe/core/doctype/user/user.py:273
+#: frappe/core/doctype/user/user.py:274
 #, python-brace-format
 msgid "User {0} cannot be disabled"
 msgstr "사용자 {0}은(는) 비활성화할 수 없습니다"
 
-#: frappe/core/doctype/user/user.py:574
+#: frappe/core/doctype/user/user.py:577
 #, python-brace-format
 msgid "User {0} cannot be renamed"
 msgstr "사용자 {0}은(는) 이름을 변경할 수 없습니다"
@@ -30299,17 +30313,17 @@ msgid "User {0} does not have the permission to create a Workspace."
 msgstr "사용자 {0}은(는) 워크스페이스를 생성할 권한이 없습니다."
 
 #: frappe/templates/emails/data_deletion_approval.html:1
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:108
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:109
 #, python-brace-format
 msgid "User {0} has requested for data deletion"
 msgstr "사용자 {0}이(가) 데이터 삭제를 요청했습니다"
 
-#: frappe/core/doctype/user/user.py:1461
+#: frappe/core/doctype/user/user.py:1504
 #, python-brace-format
 msgid "User {0} has started an impersonation session as you. <br><br><b>Reason provided:</b> {1}"
 msgstr "사용자 {0}이(가) 당신으로 위장한 세션을 시작했습니다. <br><br><b>제공된 이유:</b> {1}"
 
-#: frappe/core/doctype/user/user.py:1443
+#: frappe/core/doctype/user/user.py:1486
 #, python-brace-format
 msgid "User {0} impersonated as {1}"
 msgstr "사용자 {0}이(가) {1}으로 위장했습니다"
@@ -30342,7 +30356,7 @@ msgstr "Userinfo URI"
 msgid "Username"
 msgstr "사용자 이름"
 
-#: frappe/core/doctype/user/user.py:657
+#: frappe/core/doctype/user/user.py:677
 #, python-brace-format
 msgid "Username {0} already exists"
 msgstr "사용자 이름 {0}은(는) 이미 존재합니다"
@@ -30788,7 +30802,7 @@ msgstr "경고: {1}과(와) 관련 테이블 어디에서도 {0}을(를) 찾을 
 msgid "Warning: Updating counter may lead to document name conflicts if not done properly"
 msgstr "경고: 올바르게 수행하지 않으면 카운터를 업데이트할 때 문서 이름 충돌이 발생할 수 있습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:456
+#: frappe/core/doctype/doctype/doctype.py:455
 msgid "Warning: Usage of 'format:' is discouraged."
 msgstr "경고: 'format:' 사용은 권장되지 않습니다."
 
@@ -30823,7 +30837,7 @@ msgstr ": {1}과(와) 관련된 {0} 데이터 다운로드 요청을 받았습�
 msgid "We've received your query!"
 msgstr "문의가 접수되었습니다!"
 
-#: frappe/public/js/frappe/form/controls/password.js:87
+#: frappe/public/js/frappe/form/controls/password.js:89
 msgid "Weak"
 msgstr "약함"
 
@@ -31061,7 +31075,7 @@ msgstr "웹사이트 스크립트"
 msgid "Website Search Field"
 msgstr "웹사이트 검색 필드"
 
-#: frappe/core/doctype/doctype/doctype.py:1500
+#: frappe/core/doctype/doctype/doctype.py:1501
 msgid "Website Search Field must be a valid fieldname"
 msgstr "웹사이트 검색 필드는 올바른 필드 이름이어야 합니다"
 
@@ -31240,11 +31254,11 @@ msgstr "환영 URL"
 msgid "Welcome Workspace"
 msgstr "환영 작업 공간"
 
-#: frappe/core/doctype/user/user.py:366
+#: frappe/core/doctype/user/user.py:367
 msgid "Welcome email sent"
 msgstr "환영 이메일이 전송되었습니다"
 
-#: frappe/core/doctype/user/user.py:427
+#: frappe/core/doctype/user/user.py:428
 #, python-brace-format
 msgid "Welcome to {0}"
 msgstr "{0}에 오신 것을 환영합니다"
@@ -31754,7 +31768,7 @@ msgstr "보고서를 편집할 권한이 없습니다."
 
 #: frappe/core/doctype/data_import/exporter.py:121
 #: frappe/core/doctype/data_import/exporter.py:125
-#: frappe/desk/reportview.py:467 frappe/desk/reportview.py:470
+#: frappe/desk/reportview.py:471 frappe/desk/reportview.py:474
 #: frappe/permissions.py:630
 #, python-brace-format
 msgid "You are not allowed to export {} doctype"
@@ -31788,9 +31802,17 @@ msgstr "로그인 없이 이 페이지에 접근할 수 없습니다."
 msgid "You are not permitted to access this page."
 msgstr "이 페이지에 접근할 권한이 없습니다."
 
-#: frappe/__init__.py:885
+#: frappe/__init__.py:888
 msgid "You are not permitted to access this resource. Login to access"
 msgstr "이 리소스에 접근할 권한이 없습니다. 접근하려면 로그인하세요"
+
+#: frappe/geo/utils.py:90
+msgid "You are not permitted to read the latitude and longitude fields"
+msgstr ""
+
+#: frappe/geo/utils.py:73
+msgid "You are not permitted to read the location field"
+msgstr ""
 
 #: frappe/core/doctype/sms_settings/sms_settings.py:72
 msgid "You are not permitted to send SMS"
@@ -31849,7 +31871,7 @@ msgstr "이 페이지를 살펴본 후 온보딩을 계속 진행하실 수 있�
 msgid "You can disable this {0} instead of deleting it."
 msgstr "삭제 대신 이 {0}을(를) 비활성화할 수 있습니다."
 
-#: frappe/core/doctype/file/file.py:927
+#: frappe/core/doctype/file/file.py:955
 msgid "You can increase the limit from System Settings."
 msgstr "시스템 설정에서 제한을 늘릴 수 있습니다."
 
@@ -32015,7 +32037,7 @@ msgstr "검토 포인트가 부족합니다."
 msgid "You do not have import permission for {0}"
 msgstr "{0}에 대한 가져오기 권한이 없습니다"
 
-#: frappe/core/doctype/file/file.py:253
+#: frappe/core/doctype/file/file.py:274
 msgid "You do not have permission to access this file"
 msgstr "이 파일에 접근할 권한이 없습니다"
 
@@ -32042,8 +32064,8 @@ msgstr "모든 연결된 문서를 취소할 권한이 없습니다."
 msgid "You don't have access to Report: {0}"
 msgstr "보고서에 접근할 권한이 없습니다: {0}"
 
-#: frappe/website/doctype/web_form/web_form.py:1078
-#: frappe/website/doctype/web_form/web_form.py:1124
+#: frappe/website/doctype/web_form/web_form.py:1081
+#: frappe/website/doctype/web_form/web_form.py:1127
 #, python-brace-format
 msgid "You don't have permission to access the {0} DocType."
 msgstr "{0} DocType에 접근할 권한이 없습니다."
@@ -32052,11 +32074,11 @@ msgstr "{0} DocType에 접근할 권한이 없습니다."
 msgid "You don't have permission to access this file"
 msgstr "이 파일에 접근할 권한이 없습니다"
 
-#: frappe/desk/reportview.py:347
+#: frappe/desk/reportview.py:351
 msgid "You don't have permission to create Report records."
 msgstr "보고서 레코드를 생성할 권한이 없습니다."
 
-#: frappe/desk/reportview.py:350
+#: frappe/desk/reportview.py:354
 #, python-brace-format
 msgid "You don't have permission to create report for {0}"
 msgstr "{0}에 대한 보고서를 생성할 권한이 없습니다"
@@ -32154,7 +32176,7 @@ msgstr "마지막으로 이 문서를 수정하셨습니다"
 msgid "You must add atleast one link."
 msgstr "최소 하나의 링크를 추가해야 합니다."
 
-#: frappe/website/doctype/web_form/web_form.py:1111
+#: frappe/website/doctype/web_form/web_form.py:1114
 msgid "You must be logged in to use this form."
 msgstr "이 폼을 사용하려면 로그인해야 합니다."
 
@@ -32311,6 +32333,10 @@ msgstr "CSV 파일이 생성 중이며 준비되면 첨부 파일 섹션에 표�
 msgid "Your Country"
 msgstr "귀하의 국가"
 
+#: frappe/integrations/doctype/ldap_settings/ldap_settings.py:372
+msgid "Your LDAP account has no email address. Please contact your LDAP administrator."
+msgstr ""
+
 #: frappe/desk/page/setup_wizard/setup_wizard.js:396
 msgid "Your Language"
 msgstr "귀하의 언어"
@@ -32327,8 +32353,8 @@ msgstr "PDF 다운로드가 준비되었습니다"
 msgid "Your Shortcuts"
 msgstr "바로 가기"
 
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:141
-#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:147
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:142
+#: frappe/website/doctype/personal_data_deletion_request/personal_data_deletion_request.py:148
 msgid "Your account has been deleted"
 msgstr "계정이 삭제되었습니다"
 
@@ -32403,7 +32429,7 @@ msgstr "기존 비밀번호가 올바르지 않습니다."
 msgid "Your organization name and address for the email footer."
 msgstr "이메일 하단에 표시할 조직명과 주소입니다."
 
-#: frappe/core/doctype/user/user.py:291
+#: frappe/core/doctype/user/user.py:292
 msgid "Your password has been changed and you might have been logged out of all systems.<br>Please contact the Administrator for further assistance."
 msgstr "비밀번호가 변경되어 모든 시스템에서 로그아웃되었을 수 있습니다.<br>추가 도움이 필요하면 관리자에게 문의하세요."
 
@@ -32411,7 +32437,7 @@ msgstr "비밀번호가 변경되어 모든 시스템에서 로그아웃되었�
 msgid "Your query has been received. We will reply back shortly. If you have any additional information, please reply to this mail."
 msgstr "문의가 접수되었습니다. 곧 회신드리겠습니다. 추가 정보가 있으시면 이 메일에 답장해 주세요."
 
-#: frappe/desk/query_report.py:440 frappe/desk/reportview.py:420
+#: frappe/desk/query_report.py:440 frappe/desk/reportview.py:424
 #, python-brace-format
 msgid "Your report is being generated in the background. You will receive an email on {0} with a download link once it is ready."
 msgstr "보고서가 백그라운드에서 생성 중입니다. 준비되면 {0}으로 다운로드 링크가 포함된 이메일을 보내드립니다."
@@ -32444,12 +32470,12 @@ msgstr "0"
 msgid "Zero means send records updated at anytime"
 msgstr "0은 언제든지 업데이트된 레코드를 전송한다는 의미입니다"
 
-#: frappe/core/doctype/file/file.py:692
+#: frappe/core/doctype/file/file.py:720
 #, python-brace-format
 msgid "Zip file contains more than the maximum allowed {0} files"
 msgstr ""
 
-#: frappe/core/doctype/file/file.py:702 frappe/core/doctype/file/file.py:720
+#: frappe/core/doctype/file/file.py:730 frappe/core/doctype/file/file.py:748
 #, python-brace-format
 msgid "Zip file extracts to more than the maximum allowed size of {0} MB"
 msgstr "Zip 파일의 압축 해제 크기가 허용된 최대 크기 {0} MB를 초과합니다"
@@ -34224,7 +34250,7 @@ msgstr "{0}이(가) {1}을(를) {2}(으)로 변경했습니다"
 msgid "{0} comments"
 msgstr "댓글 {0}개"
 
-#: frappe/core/doctype/doctype/doctype.py:1584
+#: frappe/core/doctype/doctype/doctype.py:1585
 #, python-brace-format
 msgid "{0} contains an invalid Fetch From expression, Fetch From can't be self-referential."
 msgstr "{0}은(는) 잘못된 가져오기(Fetch From) 표현식을 포함합니다. 가져오기는 자기 참조할 수 없습니다."
@@ -34364,12 +34390,12 @@ msgstr "{0}은(는) 이미 {1}에 기본값을 할당했습니다."
 msgid "{0} has been successfully added to the Email Group."
 msgstr "{0}이(가) 이메일 그룹에 성공적으로 추가되었습니다."
 
-#: frappe/email/queue.py:124
+#: frappe/email/queue.py:135
 #, python-brace-format
 msgid "{0} has left the conversation in {1} {2}"
 msgstr "{0}이(가) {1} {2}의 대화를 나갔습니다"
 
-#: frappe/__init__.py:2446
+#: frappe/__init__.py:2451
 #, python-brace-format
 msgid "{0} has no versions tracked."
 msgstr "{0}에 대해 추적된 버전이 없습니다."
@@ -34400,17 +34426,17 @@ msgstr "{0}은(는) 가상 DocType이므로 자체 delete() 메서드를 구현�
 msgid "{0} is a built-in Notification Type and cannot be deleted. Disable it instead."
 msgstr "{0}은(는) 내장 알림 유형이므로 삭제할 수 없습니다. 대신 비활성화하세요."
 
-#: frappe/core/doctype/doctype/doctype.py:928
+#: frappe/core/doctype/doctype/doctype.py:929
 #, python-brace-format
 msgid "{0} is a mandatory field"
 msgstr "{0}은(는) 필수 필드입니다"
 
-#: frappe/core/doctype/file/file.py:715
+#: frappe/core/doctype/file/file.py:743
 #, python-brace-format
 msgid "{0} is a not a valid zip file"
 msgstr "{0}은(는) 유효한 zip 파일이 아닙니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1596
+#: frappe/core/doctype/doctype/doctype.py:1597
 #, python-brace-format
 msgid "{0} is an invalid Data field."
 msgstr "{0}은(는) 잘못된 Data 필드입니다."
@@ -34492,7 +34518,7 @@ msgid "{0} is not a valid DocType for Dynamic Link"
 msgstr "{0}은(는) 동적 링크(Dynamic Link)에 유효한 DocType이 아닙니다"
 
 #: frappe/email/doctype/email_group/email_group.py:140
-#: frappe/utils/__init__.py:198
+#: frappe/email/email_body.py:287 frappe/utils/__init__.py:198
 #, python-brace-format
 msgid "{0} is not a valid Email Address"
 msgstr "{0}은(는) 유효한 이메일 주소가 아닙니다"
@@ -34527,7 +34553,7 @@ msgstr "{0}은(는) {1}에 유효한 parentfield가 아닙니다"
 msgid "{0} is not a valid report format. Report format should one of the following {1}"
 msgstr "{0}은(는) 유효한 보고서 형식이 아닙니다. 보고서 형식은 다음 중 하나여야 합니다 {1}"
 
-#: frappe/core/doctype/file/file.py:672
+#: frappe/core/doctype/file/file.py:700
 #, python-brace-format
 msgid "{0} is not a zip file"
 msgstr "{0}은(는) zip 파일이 아닙니다"
@@ -34601,7 +34627,7 @@ msgstr "{0}은(는) {1} 안에 있습니다"
 msgid "{0} items selected"
 msgstr "{0}개 항목이 선택되었습니다"
 
-#: frappe/core/doctype/user/user.py:1452
+#: frappe/core/doctype/user/user.py:1495
 #, python-brace-format
 msgid "{0} just impersonated as you. They gave this reason: {1}"
 msgstr "{0}이(가) 방금 당신으로 위장했습니다. 제시한 이유: {1}"
@@ -34852,7 +34878,7 @@ msgstr "{0}이(가) 이 문서를 모든 사람과 공유했습니다"
 msgid "{0} shared this document with {1}"
 msgstr "{0}이(가) 이 문서를 {1}과(와) 공유했습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:323
+#: frappe/core/doctype/doctype/doctype.py:322
 #, python-brace-format
 msgid "{0} should be indexed because it's referred in dashboard connections"
 msgstr "대시보드 연결에서 참조되므로 {0}에 인덱스를 적용해야 합니다"
@@ -34879,7 +34905,7 @@ msgstr "{0}이(가) 이 문서 {1}을(를) 제출했습니다"
 msgid "{0} subscribers added"
 msgstr "{0}명의 구독자가 추가되었습니다"
 
-#: frappe/email/queue.py:69
+#: frappe/email/queue.py:72
 #, python-brace-format
 msgid "{0} to stop receiving emails of this type"
 msgstr "이 유형의 이메일 수신을 중단하려면 {0}"
@@ -34997,37 +35023,37 @@ msgstr "{0}/{1} 완료 | 완료될 때까지 이 탭을 열어 두세요."
 msgid "{0}: '{1}' ({3}) will get truncated, as max characters allowed is {2}"
 msgstr "{0}: '{1}' ({3})은(는) 허용되는 최대 글자 수가 {2}이므로 잘립니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1820
+#: frappe/core/doctype/doctype/doctype.py:1821
 #, python-brace-format
 msgid "{0}: Cannot set Amend without Cancel"
 msgstr "{0}: 취소 없이 수정을 설정할 수 없습니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1838
+#: frappe/core/doctype/doctype/doctype.py:1839
 #, python-brace-format
 msgid "{0}: Cannot set Assign Amend if not Submittable"
 msgstr "{0}: 제출 가능하지 않은 경우 할당 수정을 설정할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1836
+#: frappe/core/doctype/doctype/doctype.py:1837
 #, python-brace-format
 msgid "{0}: Cannot set Assign Submit if not Submittable"
 msgstr "{0}: 제출 가능하지 않은 경우 할당 제출을 설정할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1815
+#: frappe/core/doctype/doctype/doctype.py:1816
 #, python-brace-format
 msgid "{0}: Cannot set Cancel without Submit"
 msgstr "{0}: 제출 없이 취소를 설정할 수 없습니다."
 
-#: frappe/core/doctype/doctype/doctype.py:1822
+#: frappe/core/doctype/doctype/doctype.py:1823
 #, python-brace-format
 msgid "{0}: Cannot set Import without Create"
 msgstr "{0}: 생성 없이 가져오기를 설정할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1818
+#: frappe/core/doctype/doctype/doctype.py:1819
 #, python-brace-format
 msgid "{0}: Cannot set Submit, Cancel, Amend without Write"
 msgstr "{0}: 쓰기 없이 제출, 취소, 수정을 설정할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1842
+#: frappe/core/doctype/doctype/doctype.py:1843
 #, python-brace-format
 msgid "{0}: Cannot set import as {1} is not importable"
 msgstr "{0}: {1}은(는) 가져올 수 없으므로 가져오기를 설정할 수 없습니다"
@@ -35037,28 +35063,28 @@ msgstr "{0}: {1}은(는) 가져올 수 없으므로 가져오기를 설정할 �
 msgid "{0}: Failed to attach new recurring document. To enable attaching document in the auto repeat notification email, enable {1} in Print Settings"
 msgstr "{0}: 새로운 반복 문서 첨부 실패. 자동 반복 알림 이메일에 문서를 첨부하려면 인쇄 설정에서 {1}을(를) 활성화하세요"
 
-#: frappe/core/doctype/doctype/doctype.py:1404
+#: frappe/core/doctype/doctype/doctype.py:1405
 #, python-brace-format
 msgid "{0}: Field '{1}' cannot be set as Unique as it has non-unique values"
 msgstr "{0}: 필드 '{1}'은(는) 고유하지 않은 값이 있으므로 고유(Unique)로 설정할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1312
+#: frappe/core/doctype/doctype/doctype.py:1313
 #: frappe/website/doctype/web_form/web_form.py:143
 #, python-brace-format
 msgid "{0}: Field {1} in row {2} cannot be hidden and mandatory without default"
 msgstr "{0}: {2}행의 필드 {1}은(는) 기본값이 없으면 숨기고 필수로 설정할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1271
+#: frappe/core/doctype/doctype/doctype.py:1272
 #, python-brace-format
 msgid "{0}: Field {1} of type {2} cannot be mandatory"
 msgstr "{0}: {2} 유형의 필드 {1}은(는) 필수로 설정할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1259
+#: frappe/core/doctype/doctype/doctype.py:1260
 #, python-brace-format
 msgid "{0}: Fieldname {1} appears multiple times in rows {2}"
 msgstr "{0}: 필드명 {1}이(가) {2}행에 여러 번 나타납니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1391
+#: frappe/core/doctype/doctype/doctype.py:1392
 #, python-brace-format
 msgid "{0}: Fieldtype {1} for {2} cannot be unique"
 msgstr "{0}: {2}의 필드 유형 {1}은(는) 고유(unique)로 설정할 수 없습니다"
@@ -35068,27 +35094,27 @@ msgstr "{0}: {2}의 필드 유형 {1}은(는) 고유(unique)로 설정할 수 �
 msgid "{0}: Link field cannot reference DocType {1} without Guest read permission"
 msgstr "{0}: 게스트 읽기 권한이 없으면 링크 필드가 DocType {1}을(를) 참조할 수 없습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1775
+#: frappe/core/doctype/doctype/doctype.py:1776
 #, python-brace-format
 msgid "{0}: No basic permissions set"
 msgstr "{0}: 기본 권한이 설정되지 않았습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1789
+#: frappe/core/doctype/doctype/doctype.py:1790
 #, python-brace-format
 msgid "{0}: Only one rule allowed with the same Role, Level and {1}"
 msgstr "{0}: 동일한 Role, Level 및 {1}을(를) 가진 규칙은 하나만 허용됩니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1293
+#: frappe/core/doctype/doctype/doctype.py:1294
 #, python-brace-format
 msgid "{0}: Options must be a valid DocType for field {1} in row {2}"
 msgstr "{0}: {2}행의 필드 {1}에 대한 옵션은 유효한 DocType이어야 합니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1282
+#: frappe/core/doctype/doctype/doctype.py:1283
 #, python-brace-format
 msgid "{0}: Options required for Link or Table type field {1} in row {2}"
 msgstr "{0}: {2}행의 Link 또는 Table 유형 필드 {1}에는 옵션이 필요합니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1300
+#: frappe/core/doctype/doctype/doctype.py:1301
 #, python-brace-format
 msgid "{0}: Options {1} must be the same as doctype name {2} for the field {3}"
 msgstr "{0}: 필드 {3}에 대한 옵션 {1}은(는) doctype 이름 {2}과(와) 같아야 합니다"
@@ -35098,7 +35124,7 @@ msgstr "{0}: 필드 {3}에 대한 옵션 {1}은(는) doctype 이름 {2}과(와) 
 msgid "{0}: Other permission rules may also apply"
 msgstr "{0}: 다른 권한 규칙도 적용될 수 있습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1804
+#: frappe/core/doctype/doctype/doctype.py:1805
 #, python-brace-format
 msgid "{0}: Permission at level 0 must be set before higher levels are set"
 msgstr "{0}: 레벨 0의 권한은 더 높은 레벨이 설정되기 전에 설정되어야 합니다"
@@ -35108,7 +35134,7 @@ msgstr "{0}: 레벨 0의 권한은 더 높은 레벨이 설정되기 전에 설�
 msgid "{0}: You can increase the limit for the field if required via {1}"
 msgstr "{0}: 필요할 경우 {1}을(를) 통해 필드의 제한을 늘릴 수 있습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1246
+#: frappe/core/doctype/doctype/doctype.py:1247
 #, python-brace-format
 msgid "{0}: fieldname cannot be set to reserved keyword {1}"
 msgstr "{0}: 필드명을 예약 키워드 {1}로 설정할 수 없습니다"
@@ -35129,7 +35155,7 @@ msgstr "{0}: {1}이(가) 상태 {2}로 설정되었습니다"
 msgid "{0}: {1} vs {2}"
 msgstr "{0}: {1} vs {2}"
 
-#: frappe/core/doctype/doctype/doctype.py:1412
+#: frappe/core/doctype/doctype/doctype.py:1413
 #, python-brace-format
 msgid "{0}:Fieldtype {1} for {2} cannot be indexed"
 msgstr "{0}:{2}의 필드 유형 {1}은(는) 인덱싱할 수 없습니다"
@@ -35154,7 +35180,7 @@ msgstr "{count}개 행이 선택되었습니다"
 msgid "{count} rows selected"
 msgstr "{count}개 행이 선택되었습니다"
 
-#: frappe/core/doctype/doctype/doctype.py:1466
+#: frappe/core/doctype/doctype/doctype.py:1467
 #, python-brace-format
 msgid "{{{0}}} is not a valid fieldname pattern. It should be {{field_name}}."
 msgstr "{{{0}}}은(는) 유효한 필드명 패턴이 아닙니다. {{field_name}}이어야 합니다."
